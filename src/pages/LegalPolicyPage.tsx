@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { SubpageFooter } from '../components/SubpageFooter';
+import { Footer } from '../components/Footer';
 import { SubpageHeader } from '../components/SubpageHeader';
 import {
   PRIVACY_TRANSLATIONS,
@@ -106,7 +106,7 @@ export function LegalPolicyPage({
         </article>
       </main>
 
-      <SubpageFooter lang={lang} activeRoute={ROUTE_MAP[kind]} onNavigate={onNavigate} />
+      <Footer lang={lang} activeRoute={ROUTE_MAP[kind]} onNavigate={onNavigate} />
     </div>
   );
 }

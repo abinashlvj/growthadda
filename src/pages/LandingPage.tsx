@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckoutModal } from "../components/CheckoutModal";
+import { Footer } from "../components/Footer";
 import { GrowthAddaLogo } from "../components/GrowthAddaLogo";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { ResilientImage } from "../components/ResilientImage";
 import { WelcomeAudioModal } from "../components/WelcomeAudioModal";
 import { COURSE_PRICING } from "../config/pricing";
 import { COURSE_IMAGES, LANDING_TRANSLATIONS } from "../data/translations";
-import type { AppRoute, Lang, NavigateFn } from "../types";
+import type { Lang, NavigateFn } from "../types";
 
 interface LandingPageProps {
   lang: Lang;
@@ -99,11 +100,6 @@ export function LandingPage({
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
-  };
-
-  const goRoute = (e: React.MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
-    e.preventDefault();
-    onNavigate(route);
   };
 
   return (
@@ -748,112 +744,7 @@ export function LandingPage({
         </section>
       </main>
 
-      {/* COURSE-SELLING FOOTER */}
-      <footer className="bg-obsidian text-on-obsidian border-t border-obsidian-outline py-2xl px-md md:px-lg">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-obsidian-outline">
-          <div className="flex flex-col gap-sm">
-            <div className="flex items-center">
-              <GrowthAddaLogo variant="dark" />
-            </div>
-            <p className="font-body text-body-sm text-on-obsidian-muted">
-              {t.footerTagline}
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">
-              {t.footerSecHeading}
-            </h3>
-            <a
-              href="#hero"
-              onClick={(e) => scrollToSection(e, "hero")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerSec1}
-            </a>
-            <a
-              href="#benefits"
-              onClick={(e) => scrollToSection(e, "benefits")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.navBenefits}
-            </a>
-            <a
-              href="#reviews"
-              onClick={(e) => scrollToSection(e, "reviews")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.navReviews}
-            </a>
-            <a
-              href="#faq"
-              onClick={(e) => scrollToSection(e, "faq")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.navFaqMobile}
-            </a>
-          </div>
-
-          <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">
-              {t.footerSupHeading}
-            </h3>
-            <a
-              href="#checkout"
-              onClick={(e) => {
-                e.preventDefault();
-                openCheckout();
-              }}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerEnroll}
-            </a>
-            <a
-              href="/contact-support"
-              onClick={(e) => goRoute(e, "/contact-support")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerSupport}
-            </a>
-          </div>
-
-          <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">
-              {t.footerPolHeading}
-            </h3>
-            <a
-              href="/privacy-policy"
-              onClick={(e) => goRoute(e, "/privacy-policy")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerPol1}
-            </a>
-            <a
-              href="/terms-of-service"
-              onClick={(e) => goRoute(e, "/terms-of-service")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerPol2}
-            </a>
-            <a
-              href="/refund-policy"
-              onClick={(e) => goRoute(e, "/refund-policy")}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerPol3}
-            </a>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto pt-lg flex flex-wrap items-center justify-between gap-md">
-          <p className="font-body text-body-sm text-on-obsidian-muted">
-            {t.footerCopy}
-          </p>
-          <p className="font-mono text-mono-md text-on-primary-container">
-            {t.footerCourse}
-          </p>
-        </div>
-      </footer>
+      <Footer lang={lang} onNavigate={onNavigate} onCheckout={openCheckout} />
 
       <CheckoutModal
         open={checkoutOpen}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { SubpageFooter } from '../components/SubpageFooter';
+import { Footer } from '../components/Footer';
 import { SubpageHeader } from '../components/SubpageHeader';
 import { SUPPORT_TRANSLATIONS } from '../data/translations';
 import type { Lang, NavigateFn } from '../types';
@@ -162,7 +162,7 @@ export function ContactSupportPage({
         </div>
       </main>
 
-      <SubpageFooter lang={lang} activeRoute="/contact-support" onNavigate={onNavigate} />
+      <Footer lang={lang} activeRoute="/contact-support" onNavigate={onNavigate} />
     </div>
   );
 }

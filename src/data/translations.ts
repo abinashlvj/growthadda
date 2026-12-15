@@ -103,19 +103,6 @@ export const LANDING_TRANSLATIONS: Record<
     faqA3: string;
     faqQ4: string;
     faqA4: string;
-    footerTagline: string;
-    footerSecHeading: string;
-    footerSec1: string;
-    footerSupHeading: string;
-    footerEnroll: string;
-    footerSupport: string;
-    footerPolHeading: string;
-    footerPol1: string;
-    footerPol2: string;
-    footerPol3: string;
-    footerPol4: string;
-    footerCopy: string;
-    footerCourse: string;
     modalEyebrow: string;
     modalTitle: string;
     modalBundle: string;
@@ -223,21 +210,6 @@ export const LANDING_TRANSLATIONS: Record<
     faqQ4: "क्या रोज़ हर अलंकार के लिए 5 मिनट का अभ्यास काफी है?",
     faqA4:
       "हाँ। हर अलंकार पर 5 मिनट का एकाग्र अभ्यास और 5 बार सही दोहराव बिना थकान के तेज़ फिंगर प्लेसमेंट, स्थिर ताल और पक्की मसल मेमोरी बनाता है।",
-    footerTagline:
-      "हर विद्यार्थी के लिए सरल, क्रमबद्ध और आनंददायक हारमोनियम व कीबोर्ड संगीत शिक्षा।",
-    footerSecHeading: "पेज सेक्शन",
-    footerSec1: "कोर्स परिचय",
-    footerSupHeading: "विद्यार्थी सहायता",
-    footerEnroll: `अभी खरीदें (${formattedOfferPrice})`,
-    footerSupport: "सपोर्ट से संपर्क करें",
-    footerPolHeading: "नियम और नीतियाँ",
-    footerPol1: "गोपनीयता नीति",
-    footerPol2: "सेवा की शर्तें",
-    footerPol3: "रिफंड और रद्दीकरण नीति",
-    footerPol4: "कम्युनिटी दिशानिर्देश",
-    footerCopy:
-      "© 2026 Growth Adda. अभ्यास जारी रखें • नियमित रहें • संगीत का आनंद लें।",
-    footerCourse: "4 दिन • 35 शक्तिशाली अलंकार",
     modalEyebrow: "तुरंत कोर्स एक्सेस",
     modalTitle: "4 दिन • 35 शक्तिशाली अलंकार",
     modalBundle: "लाइफटाइम PDF वर्कबुक एक्सेस",
@@ -349,21 +321,6 @@ export const LANDING_TRANSLATIONS: Record<
     faqQ4: "Is 5 minutes per Alankar of daily practice really enough?",
     faqA4:
       "Yes. Spending 5 focused minutes per Alankar with 5 deliberate repetitions builds clean finger placement, steady tempo, and strong muscle memory without fatigue.",
-    footerTagline:
-      "Simple, structured, and joyful Harmonium & Keyboard music education for every learner.",
-    footerSecHeading: "Page Sections",
-    footerSec1: "Course Overview",
-    footerSupHeading: "Student Support",
-    footerEnroll: `Buy Now (${formattedOfferPrice})`,
-    footerSupport: "Contact Support",
-    footerPolHeading: "Policies",
-    footerPol1: "Privacy Policy",
-    footerPol2: "Terms of Service",
-    footerPol3: "Refund & Cancellation Policy",
-    footerPol4: "Community Guidelines",
-    footerCopy:
-      "© 2026 Growth Adda. Keep Practicing • Stay Consistent • Enjoy Music.",
-    footerCourse: "4 Days • 35 Powerful Alankars",
     modalEyebrow: "INSTANT COURSE ACCESS",
     modalTitle: "4 Days • 35 Powerful Alankars",
     modalBundle: "Lifetime PDF Workbook Access",

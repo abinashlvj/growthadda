@@ -2,17 +2,19 @@ import { SUBPAGE_FOOTER_TRANSLATIONS } from "../data/translations";
 import type { AppRoute, Lang, NavigateFn } from "../types";
 import { GrowthAddaLogo } from "./GrowthAddaLogo";
 
-interface SubpageFooterProps {
+interface FooterProps {
   lang: Lang;
-  activeRoute: AppRoute;
   onNavigate: NavigateFn;
+  activeRoute?: AppRoute;
+  onCheckout?: () => void;
 }
 
-export function SubpageFooter({
+export function Footer({
   lang,
-  activeRoute,
   onNavigate,
-}: SubpageFooterProps) {
+  activeRoute,
+  onCheckout,
+}: FooterProps) {
   const t = SUBPAGE_FOOTER_TRANSLATIONS[lang];
 
   const handleNav = (
@@ -29,10 +31,20 @@ export function SubpageFooter({
       ? "font-body text-body-sm text-on-obsidian font-medium"
       : "font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change";
 
+  const handleEnroll = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (onCheckout) {
+      e.preventDefault();
+      onCheckout();
+      return;
+    }
+
+    handleNav(e, "/", "reviews");
+  };
+
   return (
     <footer className="bg-obsidian text-on-obsidian border-t border-obsidian-outline py-2xl px-md md:px-lg">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-obsidian-outline">
-        <div className="flex flex-col gap-sm">
+      <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-xl pb-xl border-b border-obsidian-outline">
+        <div className="col-span-2 lg:col-span-1 flex flex-col gap-sm">
           <div className="flex items-center">
             <GrowthAddaLogo variant="dark" />
           </div>
@@ -94,8 +106,8 @@ export function SubpageFooter({
             {t.footerSup2}
           </a>
           <a
-            href="/#reviews"
-            onClick={(e) => handleNav(e, "/", "reviews")}
+            href={onCheckout ? "#checkout" : "/#reviews"}
+            onClick={handleEnroll}
             className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
           >
             {t.footerSup3}

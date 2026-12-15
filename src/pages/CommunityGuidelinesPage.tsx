@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ResilientImage } from '../components/ResilientImage';
-import { SubpageFooter } from '../components/SubpageFooter';
+import { Footer } from '../components/Footer';
 import { SubpageHeader } from '../components/SubpageHeader';
 import { COMMUNITY_TRANSLATIONS, COURSE_IMAGES } from '../data/translations';
 import type { Lang, NavigateFn } from '../types';
@@ -60,7 +60,7 @@ export function CommunityGuidelinesPage({
         </div>
       </main>
 
-      <SubpageFooter lang={lang} activeRoute="/community-guidelines" onNavigate={onNavigate} />
+      <Footer lang={lang} activeRoute="/community-guidelines" onNavigate={onNavigate} />
     </div>
   );
 }
