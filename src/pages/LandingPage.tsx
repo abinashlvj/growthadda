@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { CheckoutModal } from '../components/CheckoutModal';
-import { GrowthAddaLogo } from '../components/GrowthAddaLogo';
-import { LanguageToggle } from '../components/LanguageToggle';
-import { ResilientImage } from '../components/ResilientImage';
-import { WelcomeAudioModal } from '../components/WelcomeAudioModal';
-import { COURSE_PRICING } from '../config/pricing';
-import { COURSE_IMAGES, LANDING_TRANSLATIONS } from '../data/translations';
-import type { AppRoute, Lang, NavigateFn } from '../types';
+import { useEffect, useRef, useState } from "react";
+import { CheckoutModal } from "../components/CheckoutModal";
+import { GrowthAddaLogo } from "../components/GrowthAddaLogo";
+import { LanguageToggle } from "../components/LanguageToggle";
+import { ResilientImage } from "../components/ResilientImage";
+import { WelcomeAudioModal } from "../components/WelcomeAudioModal";
+import { COURSE_PRICING } from "../config/pricing";
+import { COURSE_IMAGES, LANDING_TRANSLATIONS } from "../data/translations";
+import type { AppRoute, Lang, NavigateFn } from "../types";
 
 interface LandingPageProps {
   lang: Lang;
@@ -15,13 +15,17 @@ interface LandingPageProps {
 }
 
 function formatAudioTime(sec: number): string {
-  if (!Number.isFinite(sec) || sec < 0) return '00:00';
+  if (!Number.isFinite(sec) || sec < 0) return "00:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
-  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps) {
+export function LandingPage({
+  lang,
+  onChangeLang,
+  onNavigate,
+}: LandingPageProps) {
   const t = LANDING_TRANSLATIONS[lang];
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -85,12 +89,15 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
     setWelcomeOpen(false);
   };
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     const target = document.getElementById(sectionId);
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+      target.scrollIntoView({ behavior: "smooth" });
     }
   };
 
@@ -109,7 +116,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
           </span>
           <p className="font-body text-body-sm text-on-obsidian">
             {t.topOfferPrefix}
-            <span className="font-mono font-semibold tabular-nums">{t.topOfferPrice}</span>
+            <span className="font-mono font-semibold tabular-nums">
+              {t.topOfferPrice}
+            </span>
             {t.topOfferMid}
             <span className="line-through text-on-obsidian-muted tabular-nums">
               {t.topOfferOriginal}
@@ -130,38 +139,41 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
         <div className="max-w-6xl mx-auto px-sm sm:px-md md:px-lg h-16 flex items-center justify-between gap-xs sm:gap-md">
           <a
             href="#hero"
-            onClick={(e) => scrollToSection(e, 'hero')}
+            onClick={(e) => scrollToSection(e, "hero")}
             className="flex items-center min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
           >
             <GrowthAddaLogo variant="light" />
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary sections" className="hidden lg:flex items-center gap-lg">
+          <nav
+            aria-label="Primary sections"
+            className="hidden lg:flex items-center gap-lg"
+          >
             <a
               href="#hero"
-              onClick={(e) => scrollToSection(e, 'hero')}
+              onClick={(e) => scrollToSection(e, "hero")}
               className="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"
             >
               {t.navHome}
             </a>
             <a
               href="#benefits"
-              onClick={(e) => scrollToSection(e, 'benefits')}
+              onClick={(e) => scrollToSection(e, "benefits")}
               className="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"
             >
               {t.navBenefits}
             </a>
             <a
               href="#reviews"
-              onClick={(e) => scrollToSection(e, 'reviews')}
+              onClick={(e) => scrollToSection(e, "reviews")}
               className="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"
             >
               {t.navReviews}
             </a>
             <a
               href="#faq"
-              onClick={(e) => scrollToSection(e, 'faq')}
+              onClick={(e) => scrollToSection(e, "faq")}
               className="font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap"
             >
               {t.navFaq}
@@ -176,7 +188,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
               onClick={openCheckout}
               className="shrink-0 inline-flex items-center justify-center gap-xs px-2.5 sm:px-md py-1.5 sm:py-sm rounded-full bg-primary text-on-primary font-label text-label-sm sm:text-label-md transition-transform duration-state-change ease-state-change hover:bg-primary-container hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="tabular-nums whitespace-nowrap">{t.headerCta}</span>
+              <span className="tabular-nums whitespace-nowrap">
+                {t.headerCta}
+              </span>
             </button>
 
             <button
@@ -187,8 +201,11 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               className="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-sm bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
-                {mobileMenuOpen ? 'close' : 'menu'}
+              <span
+                className="material-symbols-outlined text-title-lg"
+                aria-hidden="true"
+              >
+                {mobileMenuOpen ? "close" : "menu"}
               </span>
             </button>
           </div>
@@ -203,28 +220,28 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
             <nav aria-label="Mobile sections" className="flex flex-col gap-sm">
               <a
                 href="#hero"
-                onClick={(e) => scrollToSection(e, 'hero')}
+                onClick={(e) => scrollToSection(e, "hero")}
                 className="py-xs font-label text-label-lg text-on-surface hover:text-primary"
               >
                 {t.navHome}
               </a>
               <a
                 href="#benefits"
-                onClick={(e) => scrollToSection(e, 'benefits')}
+                onClick={(e) => scrollToSection(e, "benefits")}
                 className="py-xs font-label text-label-lg text-on-surface hover:text-primary"
               >
                 {t.navBenefits}
               </a>
               <a
                 href="#reviews"
-                onClick={(e) => scrollToSection(e, 'reviews')}
+                onClick={(e) => scrollToSection(e, "reviews")}
                 className="py-xs font-label text-label-lg text-on-surface hover:text-primary"
               >
                 {t.navReviews}
               </a>
               <a
                 href="#faq"
-                onClick={(e) => scrollToSection(e, 'faq')}
+                onClick={(e) => scrollToSection(e, "faq")}
                 className="py-xs font-label text-label-lg text-on-surface hover:text-primary"
               >
                 {t.navFaqMobile}
@@ -250,7 +267,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                 >
                   menu_book
                 </span>
-                <span className="font-label text-label-md text-on-surface">{t.heroBadge}</span>
+                <span className="font-label text-label-md text-on-surface">
+                  {t.heroBadge}
+                </span>
               </div>
 
               <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
@@ -297,7 +316,10 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                   onClick={openCheckout}
                   className="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-primary-container hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-title-md"
+                    aria-hidden="true"
+                  >
                     shopping_bag
                   </span>
                   <span className="tabular-nums">{t.heroPrimaryCta}</span>
@@ -305,11 +327,14 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
 
                 <a
                   href="#benefits"
-                  onClick={(e) => scrollToSection(e, 'benefits')}
+                  onClick={(e) => scrollToSection(e, "benefits")}
                   className="inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span>{t.heroSecondaryCta}</span>
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-title-md"
+                    aria-hidden="true"
+                  >
                     arrow_downward
                   </span>
                 </a>
@@ -351,7 +376,7 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                         style={{ fontVariationSettings: "'FILL' 1" }}
                         aria-hidden="true"
                       >
-                        {isPlaying ? 'pause' : 'play_arrow'}
+                        {isPlaying ? "pause" : "play_arrow"}
                       </span>
                     </button>
 
@@ -360,8 +385,8 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                         {t.heroAudioTitle}
                       </span>
                       <span className="font-mono text-mono-md text-on-primary-container tabular-nums">
-                        {formatAudioTime(currentTime)} /{' '}
-                        {duration > 0 ? formatAudioTime(duration) : '--:--'}
+                        {formatAudioTime(currentTime)} /{" "}
+                        {duration > 0 ? formatAudioTime(duration) : "--:--"}
                       </span>
                     </div>
                   </div>
@@ -397,7 +422,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-sm pt-xs">
-                  <p className="font-body text-body-sm text-on-obsidian-muted">{t.heroCardNote}</p>
+                  <p className="font-body text-body-sm text-on-obsidian-muted">
+                    {t.heroCardNote}
+                  </p>
                   <div className="flex items-baseline gap-xs whitespace-nowrap">
                     <span className="font-body text-body-sm text-on-obsidian-muted line-through tabular-nums">
                       {COURSE_PRICING.formattedActualPrice}
@@ -413,7 +440,10 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
         </section>
 
         {/* COURSE BENEFITS SECTION (#benefits) */}
-        <section id="benefits" className="py-2xl md:py-section-y px-md md:px-lg border-b border-outline-variant">
+        <section
+          id="benefits"
+          className="py-2xl md:py-section-y px-md md:px-lg border-b border-outline-variant"
+        >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl items-center">
             <div className="lg:col-span-5">
               <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md">
@@ -448,8 +478,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                     speed
                   </span>
                   <div>
-                    <h3 className="font-title text-title-md text-on-surface">{t.ben1Title}</h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">{t.ben1Desc}</p>
+                    <h3 className="font-title text-title-md text-on-surface">
+                      {t.ben1Title}
+                    </h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {t.ben1Desc}
+                    </p>
                   </div>
                 </div>
 
@@ -461,8 +495,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                     piano
                   </span>
                   <div>
-                    <h3 className="font-title text-title-md text-on-surface">{t.ben2Title}</h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">{t.ben2Desc}</p>
+                    <h3 className="font-title text-title-md text-on-surface">
+                      {t.ben2Title}
+                    </h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {t.ben2Desc}
+                    </p>
                   </div>
                 </div>
 
@@ -474,8 +512,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                     graphic_eq
                   </span>
                   <div>
-                    <h3 className="font-title text-title-md text-on-surface">{t.ben3Title}</h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">{t.ben3Desc}</p>
+                    <h3 className="font-title text-title-md text-on-surface">
+                      {t.ben3Title}
+                    </h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {t.ben3Desc}
+                    </p>
                   </div>
                 </div>
 
@@ -487,8 +529,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                     all_inclusive
                   </span>
                   <div>
-                    <h3 className="font-title text-title-md text-on-surface">{t.ben4Title}</h3>
-                    <p className="font-body text-body-sm text-on-surface-variant">{t.ben4Desc}</p>
+                    <h3 className="font-title text-title-md text-on-surface">
+                      {t.ben4Title}
+                    </h3>
+                    <p className="font-body text-body-sm text-on-surface-variant">
+                      {t.ben4Desc}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -530,9 +576,13 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
                 <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-md">
-                  <p className="font-body text-body-sm text-on-surface">{t.rev1Quote}</p>
+                  <p className="font-body text-body-sm text-on-surface">
+                    {t.rev1Quote}
+                  </p>
                   <div className="flex items-center justify-between gap-sm border-t border-outline-variant pt-sm">
-                    <span className="font-label text-label-md text-on-surface">{t.rev1Name}</span>
+                    <span className="font-label text-label-md text-on-surface">
+                      {t.rev1Name}
+                    </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
                       {t.rev1Role}
                     </span>
@@ -540,9 +590,13 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                 </article>
 
                 <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col justify-between gap-md">
-                  <p className="font-body text-body-sm text-on-surface">{t.rev2Quote}</p>
+                  <p className="font-body text-body-sm text-on-surface">
+                    {t.rev2Quote}
+                  </p>
                   <div className="flex items-center justify-between gap-sm border-t border-outline-variant pt-sm">
-                    <span className="font-label text-label-md text-on-surface">{t.rev2Name}</span>
+                    <span className="font-label text-label-md text-on-surface">
+                      {t.rev2Name}
+                    </span>
                     <span className="font-body text-body-sm text-on-surface-variant">
                       {t.rev2Role}
                     </span>
@@ -566,8 +620,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                   <span className="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit">
                     {t.planBadge}
                   </span>
-                  <h3 className="font-headline text-headline-md text-on-obsidian">{t.planTitle}</h3>
-                  <p className="font-body text-body-sm text-on-obsidian-muted">{t.planSub}</p>
+                  <h3 className="font-headline text-headline-md text-on-obsidian">
+                    {t.planTitle}
+                  </h3>
+                  <p className="font-body text-body-sm text-on-obsidian-muted">
+                    {t.planSub}
+                  </p>
                 </header>
 
                 <div className="flex items-baseline gap-sm border-y border-obsidian-outline py-md">
@@ -583,19 +641,23 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                 </div>
 
                 <ul className="flex flex-col gap-sm font-body text-body-sm text-on-obsidian-muted">
-                  {[t.planFeat1, t.planFeat2, t.planFeat3, t.planFeat4, t.planFeat5].map(
-                    (feat) => (
-                      <li key={feat} className="flex items-center gap-sm">
-                        <span
-                          className="material-symbols-outlined text-on-primary-container text-title-md shrink-0"
-                          aria-hidden="true"
-                        >
-                          check
-                        </span>
-                        <span>{feat}</span>
-                      </li>
-                    )
-                  )}
+                  {[
+                    t.planFeat1,
+                    t.planFeat2,
+                    t.planFeat3,
+                    t.planFeat4,
+                    t.planFeat5,
+                  ].map((feat) => (
+                    <li key={feat} className="flex items-center gap-sm">
+                      <span
+                        className="material-symbols-outlined text-on-primary-container text-title-md shrink-0"
+                        aria-hidden="true"
+                      >
+                        check
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <footer>
@@ -625,8 +687,12 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
               </div>
 
               <div className="bg-obsidian text-on-obsidian border border-obsidian-outline rounded-md p-lg flex flex-col gap-md">
-                <h3 className="font-headline text-title-lg text-on-obsidian">{t.faqCardTitle}</h3>
-                <p className="font-body text-body-sm text-on-obsidian-muted">{t.faqCardDesc}</p>
+                <h3 className="font-headline text-title-lg text-on-obsidian">
+                  {t.faqCardTitle}
+                </h3>
+                <p className="font-body text-body-sm text-on-obsidian-muted">
+                  {t.faqCardDesc}
+                </p>
                 <button
                   type="button"
                   onClick={openCheckout}
@@ -642,7 +708,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                 <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
                   {t.faqTitle}
                 </h2>
-                <p className="font-body text-body-md text-on-surface-variant">{t.faqSubtitle}</p>
+                <p className="font-body text-body-md text-on-surface-variant">
+                  {t.faqSubtitle}
+                </p>
               </div>
 
               {/* Accordion Group */}
@@ -668,7 +736,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
                       </span>
                     </summary>
                     <div className="pt-md mt-md border-t border-outline-variant">
-                      <p className="font-body text-body-md text-on-surface-variant">{item.a}</p>
+                      <p className="font-body text-body-md text-on-surface-variant">
+                        {item.a}
+                      </p>
                     </div>
                   </details>
                 ))}
@@ -685,35 +755,39 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
             <div className="flex items-center">
               <GrowthAddaLogo variant="dark" />
             </div>
-            <p className="font-body text-body-sm text-on-obsidian-muted">{t.footerTagline}</p>
+            <p className="font-body text-body-sm text-on-obsidian-muted">
+              {t.footerTagline}
+            </p>
           </div>
 
           <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">{t.footerSecHeading}</h3>
+            <h3 className="font-label text-label-md text-on-obsidian">
+              {t.footerSecHeading}
+            </h3>
             <a
               href="#hero"
-              onClick={(e) => scrollToSection(e, 'hero')}
+              onClick={(e) => scrollToSection(e, "hero")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.footerSec1}
             </a>
             <a
               href="#benefits"
-              onClick={(e) => scrollToSection(e, 'benefits')}
+              onClick={(e) => scrollToSection(e, "benefits")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.navBenefits}
             </a>
             <a
               href="#reviews"
-              onClick={(e) => scrollToSection(e, 'reviews')}
+              onClick={(e) => scrollToSection(e, "reviews")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.navReviews}
             </a>
             <a
               href="#faq"
-              onClick={(e) => scrollToSection(e, 'faq')}
+              onClick={(e) => scrollToSection(e, "faq")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.navFaqMobile}
@@ -721,7 +795,9 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
           </div>
 
           <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">{t.footerSupHeading}</h3>
+            <h3 className="font-label text-label-md text-on-obsidian">
+              {t.footerSupHeading}
+            </h3>
             <a
               href="#checkout"
               onClick={(e) => {
@@ -734,7 +810,7 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
             </a>
             <a
               href="/contact-support"
-              onClick={(e) => goRoute(e, '/contact-support')}
+              onClick={(e) => goRoute(e, "/contact-support")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.footerSupport}
@@ -742,41 +818,40 @@ export function LandingPage({ lang, onChangeLang, onNavigate }: LandingPageProps
           </div>
 
           <div className="flex flex-col gap-sm">
-            <h3 className="font-label text-label-md text-on-obsidian">{t.footerPolHeading}</h3>
+            <h3 className="font-label text-label-md text-on-obsidian">
+              {t.footerPolHeading}
+            </h3>
             <a
               href="/privacy-policy"
-              onClick={(e) => goRoute(e, '/privacy-policy')}
+              onClick={(e) => goRoute(e, "/privacy-policy")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.footerPol1}
             </a>
             <a
               href="/terms-of-service"
-              onClick={(e) => goRoute(e, '/terms-of-service')}
+              onClick={(e) => goRoute(e, "/terms-of-service")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.footerPol2}
             </a>
             <a
               href="/refund-policy"
-              onClick={(e) => goRoute(e, '/refund-policy')}
+              onClick={(e) => goRoute(e, "/refund-policy")}
               className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
             >
               {t.footerPol3}
-            </a>
-            <a
-              href="/community-guidelines"
-              onClick={(e) => goRoute(e, '/community-guidelines')}
-              className="font-body text-body-sm text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change"
-            >
-              {t.footerPol4}
             </a>
           </div>
         </div>
 
         <div className="max-w-6xl mx-auto pt-lg flex flex-wrap items-center justify-between gap-md">
-          <p className="font-body text-body-sm text-on-obsidian-muted">{t.footerCopy}</p>
-          <p className="font-mono text-mono-md text-on-primary-container">{t.footerCourse}</p>
+          <p className="font-body text-body-sm text-on-obsidian-muted">
+            {t.footerCopy}
+          </p>
+          <p className="font-mono text-mono-md text-on-primary-container">
+            {t.footerCourse}
+          </p>
         </div>
       </footer>
 

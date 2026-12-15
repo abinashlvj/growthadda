@@ -3,8 +3,8 @@
  * Updating ACTUAL_PRICE or OFFER_PRICE here updates every price label
  * and automatically recalculates DISCOUNT_PERCENT across the app.
  */
-export const ACTUAL_PRICE = 1999;
-export const OFFER_PRICE = 499;
+export const ACTUAL_PRICE = 499;
+export const OFFER_PRICE = 99;
 
 export const DISCOUNT_PERCENT =
   ACTUAL_PRICE > 0 && ACTUAL_PRICE > OFFER_PRICE
@@ -12,7 +12,7 @@ export const DISCOUNT_PERCENT =
     : 0;
 
 export function formatInr(amount: number): string {
-  return `₹${amount.toLocaleString('en-IN')}`;
+  return `₹${amount.toLocaleString("en-IN")}`;
 }
 
 export const COURSE_PRICING = {
@@ -21,7 +21,7 @@ export const COURSE_PRICING = {
   discountPercent: DISCOUNT_PERCENT,
   formattedActualPrice: formatInr(ACTUAL_PRICE),
   formattedOfferPrice: formatInr(OFFER_PRICE),
-  formattedOfferAmountWithDecimals: `₹${OFFER_PRICE.toLocaleString('en-IN', {
+  formattedOfferAmountWithDecimals: `₹${OFFER_PRICE.toLocaleString("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`,
