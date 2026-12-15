@@ -62,6 +62,7 @@ export default function App() {
     const onPopState = () => {
       setRoute(normalizeRoute(window.location.pathname));
       setSearch(window.location.search);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -87,7 +88,7 @@ export default function App() {
         }, 40);
       });
     } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }, []);
 
