@@ -45,7 +45,7 @@ export function WelcomeAudioModal({
           type="button"
           aria-label="Close prompt"
           onClick={onDismiss}
-          className="absolute top-md right-md w-8 h-8 rounded-full bg-obsidian-surface border border-obsidian-outline text-on-obsidian-muted hover:text-on-obsidian flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
+          className="absolute top-md right-md w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             close
@@ -92,7 +92,7 @@ export function WelcomeAudioModal({
           <button
             type="button"
             onClick={onDismiss}
-            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center px-lg py-md rounded-full bg-obsidian-surface border border-obsidian-outline text-on-obsidian font-label text-label-lg hover:border-on-obsidian transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
           >
             <span>{t.welcomeSkip}</span>
           </button>

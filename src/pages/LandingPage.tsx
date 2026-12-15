@@ -123,7 +123,7 @@ export function LandingPage({
           <button
             type="button"
             onClick={openCheckout}
-            className="font-label text-label-sm text-on-primary-container underline underline-offset-4 hover:text-on-obsidian transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container rounded-xs"
+            className="inline-flex items-center justify-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
           >
             {t.topCta}
           </button>
@@ -310,7 +310,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={openCheckout}
-                  className="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-primary-container hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-secondary hover:text-on-secondary hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
                 >
                   <span
                     className="material-symbols-outlined text-title-md"
@@ -544,7 +544,7 @@ export function LandingPage({
                 <button
                   type="button"
                   onClick={openCheckout}
-                  className="inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change hover:bg-primary-container hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg transition-transform duration-state-change hover:bg-secondary hover:text-on-secondary hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
                 >
                   <span className="tabular-nums">{t.benCta}</span>
                 </button>

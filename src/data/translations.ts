@@ -364,7 +364,7 @@ export const SUBPAGE_FOOTER_TRANSLATIONS: Record<
   }
 > = {
   en: {
-    backToCourse: "Back to Course",
+    backToCourse: "Back",
     headerCta: `Buy — ${formattedOfferPrice}`,
     footerTagline:
       "Making quality Indian classical & keyboard music education accessible, structured, and joyful for every learner.",
@@ -387,7 +387,7 @@ export const SUBPAGE_FOOTER_TRANSLATIONS: Record<
     footerCourse: "4 Days • 35 Powerful Alankars",
   },
   hi: {
-    backToCourse: "कोर्स पर वापस जाएं",
+    backToCourse: "वापस जाएं",
     headerCta: `खरीदें — ${formattedOfferPrice}`,
     footerTagline:
       "हर विद्यार्थी के लिए सरल, क्रमबद्ध और आनंददायक हारमोनियम व कीबोर्ड संगीत शिक्षा।",
@@ -447,7 +447,7 @@ export const CALLBACK_TRANSLATIONS: Record<
 > = {
   en: {
     pageTitle: "Payment Callback & PDF Download — Growth Adda",
-    backToCourse: "Back to Course",
+    backToCourse: "Back",
     callbackBadge: "Callback Verified",
     callbackHeading: "Payment Successful — Your PDF is Ready",
     simBtn: "Simulate Callback Re-check",
@@ -481,7 +481,7 @@ export const CALLBACK_TRANSLATIONS: Record<
   },
   hi: {
     pageTitle: "Payment Callback और PDF डाउनलोड — Growth Adda",
-    backToCourse: "कोर्स पर वापस जाएं",
+    backToCourse: "वापस जाएं",
     callbackBadge: "Callback Verified",
     callbackHeading: "पेमेंट सफल — आपका PDF तैयार है",
     simBtn: "Callback री-चेक करें",

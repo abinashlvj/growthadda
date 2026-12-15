@@ -85,7 +85,7 @@ function SupportRequestForm({ lang }: { lang: Lang }) {
 
         <button
           type="submit"
-          className="inline-flex items-center justify-center px-lg py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex items-center justify-center px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
         >
           {t.submitBtn}
         </button>
