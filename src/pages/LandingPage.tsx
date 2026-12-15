@@ -351,7 +351,7 @@ export function LandingPage({
 
                 <div className="overflow-hidden rounded-md border border-obsidian-outline">
                   <ResilientImage
-                    src={COURSE_IMAGES.heroHarmonium}
+                    src="/assets/aistudio/music1.jpg"
                     alt={t.heroImgAlt}
                     className="w-full h-56 sm:h-64 object-cover"
                     darkFallback
@@ -444,8 +444,8 @@ export function LandingPage({
             <div className="lg:col-span-5">
               <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md">
                 <ResilientImage
-                  src={COURSE_IMAGES.benefitsCommunity}
                   alt={t.benefitsImgAlt}
+                  src="/assets/aistudio/music2.jpg"
                   className="w-full h-64 sm:h-80 object-cover rounded-md"
                 />
               </div>
@@ -602,7 +602,7 @@ export function LandingPage({
 
               <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm">
                 <ResilientImage
-                  src={COURSE_IMAGES.reviewsMastery}
+                  src="/assets/aistudio/music3.jpg"
                   alt={t.reviewsImgAlt}
                   className="w-full h-56 object-cover rounded-md"
                 />
@@ -676,7 +676,7 @@ export function LandingPage({
             <div className="lg:col-span-5 flex flex-col gap-lg">
               <div className="bg-surface-container-lowest border border-outline-variant rounded-lg p-md">
                 <ResilientImage
-                  src={COURSE_IMAGES.faqMusicNotes}
+                  src="/assets/aistudio/music4.jpg"
                   alt={t.faqImgAlt}
                   className="w-full h-64 object-cover rounded-md"
                 />

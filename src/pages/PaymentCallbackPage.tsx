@@ -181,7 +181,7 @@ export function PaymentCallbackPage({
           >
             <div className="md:col-span-5">
               <ResilientImage
-                src={COURSE_IMAGES.callbackJourney}
+                src="/assets/aistudio/music5.jpg"
                 alt={t.journeyImgAlt}
                 className="w-full h-52 object-cover rounded-md border border-outline-variant"
               />
