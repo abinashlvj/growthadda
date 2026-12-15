@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ResilientImage } from '../components/ResilientImage';
-import { SubpageHeader } from '../components/SubpageHeader';
-import { COURSE_PRICING } from '../config/pricing';
-import { CALLBACK_TRANSLATIONS, COURSE_IMAGES } from '../data/translations';
-import type { Lang, NavigateFn } from '../types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ResilientImage } from "../components/ResilientImage";
+import { SubpageHeader } from "../components/SubpageHeader";
+import { COURSE_PRICING } from "../config/pricing";
+import { CALLBACK_TRANSLATIONS, COURSE_IMAGES } from "../data/translations";
+import type { Lang, NavigateFn } from "../types";
 
 const COURSE_PDF_URL =
-  '/assets/aistudio/4_______35____________________Growth_Adda-combined_4f3a4aa6.pdf';
+  "/assets/aistudio/4_______35____________________Growth_Adda-combined_4f3a4aa6.pdf";
 
 interface PaymentCallbackPageProps {
   lang: Lang;
@@ -27,13 +27,13 @@ export function PaymentCallbackPage({
 
   const { learnerName, txnId, isSuccessRedirect } = useMemo(() => {
     const params = new URLSearchParams(search);
-    const nameParam = params.get('name')?.trim();
-    const txnParam = params.get('txn')?.trim();
-    const statusParam = params.get('status')?.trim();
+    const nameParam = params.get("name")?.trim();
+    const txnParam = params.get("txn")?.trim();
+    const statusParam = params.get("status")?.trim();
     return {
-      learnerName: nameParam ? decodeURIComponent(nameParam) : 'Aarav Mehta',
+      learnerName: nameParam ? decodeURIComponent(nameParam) : "Aarav Mehta",
       txnId: txnParam || COURSE_PRICING.defaultTxnId,
-      isSuccessRedirect: statusParam === 'success',
+      isSuccessRedirect: statusParam === "success",
     };
   }, [search]);
 
@@ -45,9 +45,9 @@ export function PaymentCallbackPage({
   useEffect(() => {
     if (!isSuccessRedirect || autoDownloadedRef.current) return;
     autoDownloadedRef.current = true;
-    const anchor = document.createElement('a');
+    const anchor = document.createElement("a");
     anchor.href = COURSE_PDF_URL;
-    anchor.download = '4-Days-35-Powerful-Alankars.pdf';
+    anchor.download = "4-Days-35-Powerful-Alankars.pdf";
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
@@ -79,20 +79,17 @@ export function PaymentCallbackPage({
           >
             <div className="flex flex-wrap items-center justify-between gap-md border-b border-obsidian-outline pb-md">
               <div className="flex items-center gap-md">
-                <span className="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span className="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
                   <span
                     className={`material-symbols-outlined text-headline-md ${
-                      verifying ? 'animate-spin' : ''
+                      verifying ? "animate-spin" : ""
                     }`}
                     aria-hidden="true"
                   >
-                    {verifying ? 'sync' : 'verified'}
+                    {verifying ? "sync" : "verified"}
                   </span>
                 </span>
                 <div className="flex flex-col gap-xs">
-                  <span className="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm w-fit">
-                    {verifying ? t.verifyingBadge : t.callbackBadge}
-                  </span>
                   <h1
                     id="callback-heading"
                     className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian"
@@ -101,15 +98,6 @@ export function PaymentCallbackPage({
                   </h1>
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={handleSimulateRecheck}
-                disabled={verifying}
-                className="px-md py-sm rounded-full bg-obsidian-surface border border-obsidian-outline text-on-obsidian-muted hover:text-on-obsidian font-label text-label-md transition-colors duration-state-change whitespace-nowrap disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
-              >
-                {t.simBtn}
-              </button>
             </div>
 
             {/* Callback Payload & Download Progress */}
@@ -119,8 +107,12 @@ export function PaymentCallbackPage({
                   {t.receiptLabel}
                 </span>
                 <div className="flex justify-between gap-sm font-body text-body-sm">
-                  <span className="text-on-obsidian-muted">{t.learnerLabel}</span>
-                  <span className="text-on-obsidian font-medium">{learnerName}</span>
+                  <span className="text-on-obsidian-muted">
+                    {t.learnerLabel}
+                  </span>
+                  <span className="text-on-obsidian font-medium">
+                    {learnerName}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-sm font-body text-body-sm">
                   <span className="text-on-obsidian-muted">{t.txnLabel}</span>
@@ -129,13 +121,17 @@ export function PaymentCallbackPage({
                   </span>
                 </div>
                 <div className="flex justify-between gap-sm font-body text-body-sm">
-                  <span className="text-on-obsidian-muted">{t.amountLabel}</span>
+                  <span className="text-on-obsidian-muted">
+                    {t.amountLabel}
+                  </span>
                   <span className="font-mono text-mono-md text-on-obsidian tabular-nums">
                     {COURSE_PRICING.formattedOfferAmountWithDecimals}
                   </span>
                 </div>
                 <div className="flex justify-between gap-sm font-body text-body-sm">
-                  <span className="text-on-obsidian-muted">{t.webhookLabel}</span>
+                  <span className="text-on-obsidian-muted">
+                    {t.webhookLabel}
+                  </span>
                   <span className="font-mono text-mono-md text-secondary-container">
                     {verifying ? t.verifyingWebhook : t.webhookStatus}
                   </span>
@@ -166,7 +162,10 @@ export function PaymentCallbackPage({
                   download="4-Days-35-Powerful-Alankars.pdf"
                   className="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg transition-transform duration-state-change hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
                 >
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-title-md"
+                    aria-hidden="true"
+                  >
                     download
                   </span>
                   <span>{t.downloadBtn}</span>
@@ -238,12 +237,15 @@ export function PaymentCallbackPage({
                   href="/#benefits"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate('/', { hash: 'benefits' });
+                    onNavigate("/", { hash: "benefits" });
                   }}
                   className="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                 >
                   <span>{t.reviewCurriculum}</span>
-                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  <span
+                    className="material-symbols-outlined text-title-md"
+                    aria-hidden="true"
+                  >
                     arrow_forward
                   </span>
                 </a>
@@ -256,8 +258,12 @@ export function PaymentCallbackPage({
       {/* Simple Obsidian Footer */}
       <footer className="bg-obsidian text-on-obsidian border-t border-obsidian-outline py-lg px-md md:px-lg">
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-md">
-          <p className="font-body text-body-sm text-on-obsidian-muted">{t.footerCopy}</p>
-          <p className="font-mono text-mono-md text-on-primary-container">{t.footerCourse}</p>
+          <p className="font-body text-body-sm text-on-obsidian-muted">
+            {t.footerCopy}
+          </p>
+          <p className="font-mono text-mono-md text-on-primary-container">
+            {t.footerCourse}
+          </p>
         </div>
       </footer>
     </div>
