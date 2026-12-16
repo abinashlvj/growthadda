@@ -5,8 +5,8 @@ import {
   createCashfreeOrder,
   getPublicSiteUrl,
   writeJson,
-} from "../../api-lib/cashfree";
-import type { ApiRequest } from "../../api-lib/cashfree";
+} from "../../api-lib/cashfree.js";
+import type { ApiRequest } from "../../api-lib/cashfree.js";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;

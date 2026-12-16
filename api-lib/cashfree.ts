@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomUUID } from "node:crypto";
-import { OFFER_PRICE } from "../src/config/pricing";
+import { OFFER_PRICE } from "../src/config/pricing.js";
 
 export type CashfreeMode = "sandbox" | "production";
 

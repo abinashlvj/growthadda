@@ -3,8 +3,8 @@ import {
   PaymentConfigurationError,
   readCashfreeMode,
   writeJson,
-} from "../../api-lib/cashfree";
-import type { ApiRequest } from "../../api-lib/cashfree";
+} from "../../api-lib/cashfree.js";
+import type { ApiRequest } from "../../api-lib/cashfree.js";
 
 export default function handler(
   request: ApiRequest,

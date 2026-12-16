@@ -1,3 +1,6 @@
+import "dotenv/config";
+import { createPaymentApiRouter } from "./api-lib/payment-router.js";
+import type { Request, Response } from "express";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "fs";
@@ -9,6 +12,15 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: "cashfree-payment-api",
+        configureServer(server) {
+          const paymentApi = createPaymentApiRouter();
+          server.middlewares.use((request, response, next) => {
+            paymentApi(request as Request, response as Response, next);
+          });
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

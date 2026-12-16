@@ -7,8 +7,8 @@ import {
   fetchCashfreeOrder,
   isCashfreeOrderId,
   writeJson,
-} from "../../api-lib/cashfree";
-import type { ApiRequest } from "../../api-lib/cashfree";
+} from "../../api-lib/cashfree.js";
+import type { ApiRequest } from "../../api-lib/cashfree.js";
 
 export default async function handler(
   request: ApiRequest,

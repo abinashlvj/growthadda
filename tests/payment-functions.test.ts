@@ -4,9 +4,9 @@ import { once } from "node:events";
 import { createServer, type ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
-import createOrderHandler from "../api/payments/create-order";
-import downloadHandler from "../api/payments/download";
-import type { ApiRequest } from "../api-lib/cashfree";
+import createOrderHandler from "../api/payments/create-order.js";
+import downloadHandler from "../api/payments/download.js";
+import type { ApiRequest } from "../api-lib/cashfree.js";
 
 const originalFetch = globalThis.fetch;
 const originalEnvironment = {
