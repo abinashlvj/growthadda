@@ -1,58 +1,183 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { COURSE_PRICING } from "../config/pricing";
 import { LANDING_TRANSLATIONS } from "../data/translations";
-import type { Lang, NavigateFn } from "../types";
+import type { Lang } from "../types";
 
 interface CheckoutModalProps {
   open: boolean;
   lang: Lang;
   onClose: () => void;
-  onNavigate: NavigateFn;
+}
+
+interface CreateOrderResponse {
+  paymentSessionId: string;
+  mode: "sandbox" | "production";
+}
+
+type CashfreeFactory = NonNullable<Window["Cashfree"]>;
+type CashfreeClient = ReturnType<CashfreeFactory>;
+
+interface CashfreeCheckout {
+  mode: "sandbox" | "production";
+  client: CashfreeClient;
+}
+
+function isCashfreeMode(value: unknown): value is "sandbox" | "production" {
+  return value === "sandbox" || value === "production";
+}
+
+let cashfreeSdkPromise: Promise<CashfreeFactory> | null = null;
+
+function loadCashfreeSdk(): Promise<CashfreeFactory> {
+  if (window.Cashfree) return Promise.resolve(window.Cashfree);
+  if (cashfreeSdkPromise) return cashfreeSdkPromise;
+
+  cashfreeSdkPromise = new Promise<CashfreeFactory>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
+    script.async = true;
+    script.onload = () => {
+      if (window.Cashfree) resolve(window.Cashfree);
+      else reject(new Error("Cashfree checkout SDK failed to initialize."));
+    };
+    script.onerror = () =>
+      reject(new Error("Cashfree checkout SDK could not be loaded."));
+    document.head.appendChild(script);
+  }).catch((error: unknown) => {
+    cashfreeSdkPromise = null;
+    throw error;
+  });
+
+  return cashfreeSdkPromise;
+}
+
+function isCreateOrderResponse(value: unknown): value is CreateOrderResponse {
+  if (typeof value !== "object" || value === null) return false;
+  const data = value as Record<string, unknown>;
+  return (
+    typeof data.paymentSessionId === "string" &&
+    (data.mode === "sandbox" || data.mode === "production")
+  );
 }
 
 export function CheckoutModal({
   open,
   lang,
   onClose,
-  onNavigate,
 }: CheckoutModalProps) {
   const t = LANDING_TRANSLATIONS[lang];
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [cashfreeCheckout, setCashfreeCheckout] =
+    useState<CashfreeCheckout | null>(null);
+  const [sdkLoadFailed, setSdkLoadFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/payments/config")
+      .then(async (response) => {
+        const payload: unknown = await response.json();
+        if (
+          !response.ok ||
+          typeof payload !== "object" ||
+          payload === null ||
+          !("mode" in payload) ||
+          !isCashfreeMode(payload.mode)
+        ) {
+          throw new Error("Cashfree checkout is not configured.");
+        }
+        return payload.mode;
+      })
+      .then(async (mode) => ({ mode, factory: await loadCashfreeSdk() }))
+      .then(({ mode, factory }) => {
+        if (active) {
+          setCashfreeCheckout({ mode, client: factory({ mode }) });
+        }
+      })
+      .catch(() => {
+        if (active) setSdkLoadFailed(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) {
-      setSubmitted(false);
+      setSubmitting(false);
+      setError("");
       return;
     }
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        onClose();
-      }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !submitting) onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  }, [open, onClose, submitting]);
 
   if (!open) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (submitted) return;
-    setSubmitted(true);
-    const cleanName = name.trim() || "Learner";
-    const cleanEmail = email.trim() || "learner@growthadda.in";
-    const params = new URLSearchParams({
-      status: "success",
-      txn: COURSE_PRICING.defaultTxnId,
-      name: cleanName,
-      email: cleanEmail,
-    });
-    window.setTimeout(() => {
-      onClose();
-      onNavigate("/payment-callback", { search: `?${params.toString()}` });
-    }, 450);
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting) return;
+    if (!cashfreeCheckout) {
+      setError(t.modalPaymentError);
+      return;
+    }
+    setSubmitting(true);
+    setError("");
+
+    try {
+      const response = await fetch("/api/payments/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          idempotencyKey: crypto.randomUUID(),
+        }),
+      });
+      const payload: unknown = await response.json();
+
+      if (!response.ok) {
+        const message =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : t.modalPaymentError;
+        throw new Error(message);
+      }
+
+      if (!isCreateOrderResponse(payload)) {
+        throw new Error(t.modalPaymentError);
+      }
+
+      if (payload.mode !== cashfreeCheckout.mode) {
+        throw new Error(t.modalPaymentError);
+      }
+
+      const checkoutResult = await cashfreeCheckout.client.checkout({
+        paymentSessionId: payload.paymentSessionId,
+        redirectTarget: "_self",
+      });
+
+      if (checkoutResult.redirect) return;
+      setError(t.modalNotCompleted);
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : t.modalPaymentError,
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -60,8 +185,8 @@ export function CheckoutModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      onClick={(event) => {
+        if (event.target === event.currentTarget && !submitting) onClose();
       }}
       className="fixed inset-0 z-50 bg-obsidian/75 flex items-center justify-center p-md"
     >
@@ -82,7 +207,8 @@ export function CheckoutModal({
             type="button"
             aria-label="Close checkout"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            disabled={submitting}
+            className="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-surface-container-high transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50"
           >
             <span
               className="material-symbols-outlined text-title-md"
@@ -115,8 +241,10 @@ export function CheckoutModal({
             <input
               type="text"
               required
+              maxLength={120}
+              autoComplete="name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(event) => setName(event.target.value)}
               placeholder={t.modalNamePlaceholder}
               className="rounded-sm border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25"
             />
@@ -128,24 +256,61 @@ export function CheckoutModal({
             <input
               type="email"
               required
+              maxLength={254}
+              autoComplete="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
+              className="rounded-sm border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25"
+            />
+          </label>
+          <label className="flex flex-col gap-xs">
+            <span className="font-label text-label-md text-on-surface">
+              {t.modalPhoneLabel}
+            </span>
+            <input
+              type="tel"
+              required
+              autoComplete="tel"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              placeholder={t.modalPhonePlaceholder}
               className="rounded-sm border border-outline-variant bg-surface-container-lowest px-md py-sm font-body text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/25"
             />
           </label>
           <button
             type="submit"
-            disabled={submitted}
+            disabled={submitting || !cashfreeCheckout}
             className="w-full inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change tabular-nums disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
           >
-            {t.modalSubmit}
+            {submitting || !cashfreeCheckout
+              ? t.modalSubmitting
+              : t.modalSubmit}
           </button>
         </form>
 
-        {submitted && (
-          <p className="font-body text-body-sm text-primary bg-surface-container rounded-md p-md">
+        {submitting && (
+          <p
+            role="status"
+            className="font-body text-body-sm text-primary bg-surface-container rounded-md p-md"
+          >
             {t.modalSuccess}
+          </p>
+        )}
+        {error && (
+          <p
+            role="alert"
+            className="font-body text-body-sm text-error bg-surface-container rounded-md p-md"
+          >
+            {error}
+          </p>
+        )}
+        {sdkLoadFailed && !error && (
+          <p
+            role="alert"
+            className="font-body text-body-sm text-error bg-surface-container rounded-md p-md"
+          >
+            {t.modalPaymentError}
           </p>
         )}
       </div>

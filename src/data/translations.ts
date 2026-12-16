@@ -109,8 +109,13 @@ export const LANDING_TRANSLATIONS: Record<
     modalNameLabel: string;
     modalNamePlaceholder: string;
     modalEmailLabel: string;
+    modalPhoneLabel: string;
+    modalPhonePlaceholder: string;
     modalSubmit: string;
+    modalSubmitting: string;
     modalSuccess: string;
+    modalPaymentError: string;
+    modalNotCompleted: string;
     welcomeBadge: string;
     welcomeTitle: string;
     welcomeDesc: string;
@@ -216,8 +221,14 @@ export const LANDING_TRANSLATIONS: Record<
     modalNameLabel: "आपका पूरा नाम",
     modalNamePlaceholder: "अपना नाम लिखें",
     modalEmailLabel: "ईमेल पता",
+    modalPhoneLabel: "फ़ोन नंबर",
+    modalPhonePlaceholder: "अपना फ़ोन नंबर लिखें",
     modalSubmit: `${formattedOfferPrice} भुगतान करें — कोर्स डाउनलोड करें`,
-    modalSuccess: "पेमेंट वेरिफिकेशन कॉलबैक पर रीडायरेक्ट हो रहा है...",
+    modalSubmitting: "Cashfree checkout खोला जा रहा है...",
+    modalSuccess: "आपको सुरक्षित Cashfree checkout पर भेजा जा रहा है...",
+    modalPaymentError: "Checkout शुरू नहीं हो सका। कृपया फिर से कोशिश करें।",
+    modalNotCompleted:
+      "पेमेंट पूरा नहीं हुआ। आप चाहें तो फिर से कोशिश कर सकते हैं।",
     welcomeBadge: "कोर्स की पूरी जानकारी • ऑडियो गाइड",
     welcomeTitle: "इस कोर्स के बारे में जानने के लिए सुनें",
     welcomeDesc:
@@ -327,8 +338,14 @@ export const LANDING_TRANSLATIONS: Record<
     modalNameLabel: "Your Full Name",
     modalNamePlaceholder: "Enter your name",
     modalEmailLabel: "Email Address",
+    modalPhoneLabel: "Phone Number",
+    modalPhonePlaceholder: "Enter your phone number",
     modalSubmit: `Pay ${formattedOfferPrice} — Download Course`,
-    modalSuccess: "Redirecting to payment verification callback...",
+    modalSubmitting: "Opening Cashfree checkout...",
+    modalSuccess: "Redirecting you to secure Cashfree checkout...",
+    modalPaymentError: "Could not start checkout. Please try again.",
+    modalNotCompleted:
+      "Payment was not completed. You can try again whenever you're ready.",
     welcomeBadge: "About This Course • Audio Guide",
     welcomeTitle: "Listen to Know About This Course",
     welcomeDesc:
@@ -418,14 +435,22 @@ export const CALLBACK_TRANSLATIONS: Record<
     backToCourse: string;
     callbackBadge: string;
     callbackHeading: string;
-    simBtn: string;
+    pendingHeading: string;
+    failedHeading: string;
+    errorHeading: string;
+    verifyAgainBtn: string;
     receiptLabel: string;
-    learnerLabel: string;
     txnLabel: string;
     amountLabel: string;
-    webhookLabel: string;
-    webhookStatus: string;
+    paymentStatusLabel: string;
+    paidStatus: string;
+    pendingStatus: string;
+    failedStatus: string;
+    errorStatus: string;
     downloadStatusText: string;
+    pendingDownloadText: string;
+    failedDownloadText: string;
+    errorDownloadText: string;
     downloadBtn: string;
     quickstartHeading: string;
     step1Pre: string;
@@ -440,7 +465,7 @@ export const CALLBACK_TRANSLATIONS: Record<
     footerCourse: string;
     verifyingBadge: string;
     verifyingHeading: string;
-    verifyingWebhook: string;
+    verifyingPayment: string;
     verifyingDownload: string;
     journeyImgAlt: string;
   }
@@ -448,17 +473,28 @@ export const CALLBACK_TRANSLATIONS: Record<
   en: {
     pageTitle: "Payment Callback & PDF Download — Growth Adda",
     backToCourse: "Back",
-    callbackBadge: "Callback Verified",
+    callbackBadge: "Cashfree Payment Status",
     callbackHeading: "Payment Successful — Your PDF is Ready",
-    simBtn: "Simulate Callback Re-check",
+    pendingHeading: "Payment Is Still Being Confirmed",
+    failedHeading: "Payment Was Not Completed",
+    errorHeading: "Could Not Verify Payment",
+    verifyAgainBtn: "Check Payment Again",
     receiptLabel: "Payment Receipt",
-    learnerLabel: "Learner",
-    txnLabel: "Transaction ID",
+    txnLabel: "Order ID",
     amountLabel: "Amount Paid",
-    webhookLabel: "Webhook Status",
-    webhookStatus: "200 OK • Verified",
+    paymentStatusLabel: "Payment Status",
+    paidStatus: "Paid • Verified by Cashfree",
+    pendingStatus: "Pending • Not confirmed yet",
+    failedStatus: "Not paid",
+    errorStatus: "Unable to verify",
     downloadStatusText:
-      "Auto-download triggered on payment confirmation. Keep this workbook for lifetime offline practice.",
+      "Your payment is confirmed. Your PDF download should start automatically; you can also download it below.",
+    pendingDownloadText:
+      "The payment is not confirmed yet. This page will not unlock the PDF until Cashfree confirms payment.",
+    failedDownloadText:
+      "The PDF is available only after a successful payment. You can return to checkout and try again.",
+    errorDownloadText:
+      "We could not verify the payment right now. Please try checking again in a moment.",
     downloadBtn: "Download Course PDF",
     quickstartHeading: "How to Start Day 1 Right Now",
     step1Pre: "Set aside ",
@@ -473,26 +509,37 @@ export const CALLBACK_TRANSLATIONS: Record<
     reviewCurriculum: "Review 4-Day Curriculum Online",
     footerCopy: `© ${new Date().getFullYear()} Growth Adda. Keep Practicing • Stay Consistent • Enjoy the Journey.`,
     footerCourse: "4 Days • 35 Powerful Alankars",
-    verifyingBadge: "Verifying Callback...",
-    verifyingHeading: "Confirming Payment Webhook...",
-    verifyingWebhook: "Pending • Checking",
-    verifyingDownload: "Waiting for payment gateway callback confirmation...",
+    verifyingBadge: "Checking Cashfree...",
+    verifyingHeading: "Verifying Your Payment...",
+    verifyingPayment: "Checking with Cashfree",
+    verifyingDownload: "Waiting for confirmation from Cashfree...",
     journeyImgAlt: "Four-day Alankar practice journey illustration",
   },
   hi: {
     pageTitle: "Payment Callback और PDF डाउनलोड — Growth Adda",
     backToCourse: "वापस जाएं",
-    callbackBadge: "Callback Verified",
+    callbackBadge: "Cashfree Payment Status",
     callbackHeading: "पेमेंट सफल — आपका PDF तैयार है",
-    simBtn: "Callback री-चेक करें",
+    pendingHeading: "पेमेंट की पुष्टि अभी हो रही है",
+    failedHeading: "पेमेंट पूरा नहीं हुआ",
+    errorHeading: "पेमेंट की पुष्टि नहीं हो सकी",
+    verifyAgainBtn: "पेमेंट फिर से जांचें",
     receiptLabel: "Payment रसीद",
-    learnerLabel: "विद्यार्थी",
-    txnLabel: "Transaction ID",
+    txnLabel: "Order ID",
     amountLabel: "भुगतान राशि",
-    webhookLabel: "Webhook स्टेटस",
-    webhookStatus: "200 OK • Verified",
+    paymentStatusLabel: "पेमेंट स्टेटस",
+    paidStatus: "भुगतान सफल • Cashfree से सत्यापित",
+    pendingStatus: "प्रतीक्षा में • अभी पुष्टि नहीं हुई",
+    failedStatus: "भुगतान नहीं हुआ",
+    errorStatus: "पुष्टि नहीं हो सकी",
     downloadStatusText:
-      "पेमेंट कन्फर्म होते ही PDF डाउनलोड तैयार हो गया है। लाइफटाइम ऑफ़लाइन अभ्यास के लिए इसे सेव रखें।",
+      "आपका पेमेंट कन्फर्म है। PDF अपने-आप डाउनलोड होना चाहिए; नीचे दिए बटन से भी डाउनलोड कर सकते हैं।",
+    pendingDownloadText:
+      "पेमेंट की पुष्टि अभी नहीं हुई है। Cashfree से पुष्टि होने तक PDF उपलब्ध नहीं होगा।",
+    failedDownloadText:
+      "PDF केवल सफल पेमेंट के बाद उपलब्ध होगा। आप वापस जाकर फिर से कोशिश कर सकते हैं।",
+    errorDownloadText:
+      "अभी पेमेंट की पुष्टि नहीं हो सकी। कृपया थोड़ी देर बाद फिर से जांचें।",
     downloadBtn: "Course PDF डाउनलोड करें",
     quickstartHeading: "अभी Day 1 की शुरुआत कैसे करें",
     step1Pre: "रोज़ ",
@@ -509,10 +556,10 @@ export const CALLBACK_TRANSLATIONS: Record<
     footerCopy:
       "© 2026 Growth Adda. अभ्यास जारी रखें • नियमित रहें • संगीत का आनंद लें।",
     footerCourse: "4 दिन • 35 शक्तिशाली अलंकार",
-    verifyingBadge: "Callback जांच हो रही है...",
-    verifyingHeading: "Payment Webhook कन्फर्म हो रहा है...",
-    verifyingWebhook: "Pending • Checking",
-    verifyingDownload: "पेमेंट गेटवे से कन्फर्मेशन की प्रतीक्षा है...",
+    verifyingBadge: "Cashfree से जांच जारी...",
+    verifyingHeading: "आपके पेमेंट की पुष्टि हो रही है...",
+    verifyingPayment: "Cashfree से जांच जारी",
+    verifyingDownload: "Cashfree से पुष्टि की प्रतीक्षा है...",
     journeyImgAlt: "चार दिन की अलंकार अभ्यास यात्रा का चित्र",
   },
 };
@@ -617,7 +664,7 @@ export const PRIVACY_TRANSLATIONS: Record<
     sections: [
       {
         title: "1. Information We Collect",
-        desc: `When you purchase Growth Adda’s 4 Days • 35 Powerful Alankars PDF workbook (${formattedOfferPrice}), we collect only your name, email address, and the transaction reference returned after checkout (such as the payment ID and payment request ID) to confirm your payment and deliver instant PDF download access.`,
+        desc: `When you purchase Growth Adda’s 4 Days • 35 Powerful Alankars PDF workbook (${formattedOfferPrice}), we process your name, email address, phone number, and Cashfree order/payment reference to create your order, verify payment, and deliver PDF download access.`,
       },
       {
         title: "2. Payment Gateway & Security",
@@ -625,7 +672,7 @@ export const PRIVACY_TRANSLATIONS: Record<
       },
       {
         title: "3. How We Use & Share Your Information",
-        desc: "We use your information strictly to verify payment callbacks, enable one-time digital delivery of your PDF workbook, and resolve download issues or accidental duplicate charges. We never sell, rent, or trade your personal data. Transaction details are shared only with our payment gateway partner as required to process and verify your payment.",
+        desc: "We use your information strictly to create and verify your Cashfree order, enable digital delivery of your PDF workbook, and resolve download issues or accidental duplicate charges. We never sell, rent, or trade your personal data. Necessary payment details are shared with Cashfree to process and verify your payment.",
       },
       {
         title: "4. No Community Tracking or Update Newsletters",
@@ -644,7 +691,7 @@ export const PRIVACY_TRANSLATIONS: Record<
     sections: [
       {
         title: "1. हम कौन सी जानकारी लेते हैं",
-        desc: `जब आप Growth Adda का 4 दिन • 35 शक्तिशाली अलंकार PDF वर्कबुक (${formattedOfferPrice}) खरीदते हैं, तो हम केवल आपका नाम, Email पता और पेमेंट के बाद मिलने वाली Transaction ID (जैसे payment ID व payment request ID) लेते हैं ताकि पेमेंट वेरिफाई करके आपको तुरंत PDF डाउनलोड दिया जा सके।`,
+        desc: `जब आप Growth Adda का 4 दिन • 35 शक्तिशाली अलंकार PDF वर्कबुक (${formattedOfferPrice}) खरीदते हैं, तो आपका नाम, Email, फ़ोन नंबर और Cashfree order/payment reference ऑर्डर बनाने, पेमेंट सत्यापित करने और PDF डाउनलोड देने के लिए प्रोसेस किए जाते हैं।`,
       },
       {
         title: "2. पेमेंट गेटवे और सुरक्षा",
@@ -652,7 +699,7 @@ export const PRIVACY_TRANSLATIONS: Record<
       },
       {
         title: "3. जानकारी का उपयोग और शेयरिंग",
-        desc: "आपकी जानकारी का उपयोग केवल पेमेंट कॉलबैक वेरिफाई करने, PDF की एक-बार की डिजिटल डिलीवरी देने और डाउनलोड या डबल-पेमेंट समस्या सुलझाने के लिए किया जाता है। हम आपका डेटा कभी किसी थर्ड पार्टी को बेचते या शेयर नहीं करते; केवल पेमेंट प्रोसेसिंग और वेरिफिकेशन के लिए हमारे पेमेंट गेटवे पार्टनर के साथ आवश्यक विवरण साझा होते हैं।",
+        desc: "आपकी जानकारी का उपयोग केवल Cashfree order बनाने और सत्यापित करने, PDF की डिजिटल डिलीवरी देने और डाउनलोड या डबल-पेमेंट समस्या सुलझाने के लिए किया जाता है। हम आपका डेटा कभी बेचते या किराए पर नहीं देते। पेमेंट प्रोसेसिंग और सत्यापन के लिए आवश्यक विवरण Cashfree के साथ साझा होते हैं।",
       },
       {
         title: "4. कोई कम्युनिटी या अपडेट न्यूज़लेटर नहीं",

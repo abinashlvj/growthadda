@@ -750,7 +750,6 @@ export function LandingPage({
         open={checkoutOpen}
         lang={lang}
         onClose={() => setCheckoutOpen(false)}
-        onNavigate={onNavigate}
       />
 
       <WelcomeAudioModal

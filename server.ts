@@ -3,6 +3,10 @@ import express from 'express';
 import nodemailer from 'nodemailer';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import cashfreeConfigHandler from './api/payments/config';
+import createCashfreeOrderHandler from './api/payments/create-order';
+import cashfreeDownloadHandler from './api/payments/download';
+import verifyCashfreeOrderHandler from './api/payments/verify-order';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -45,6 +49,19 @@ async function createApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '16kb' }));
+
+  app.all('/api/payments/config', (req, res) => {
+    void cashfreeConfigHandler(req, res);
+  });
+  app.all('/api/payments/create-order', (req, res) => {
+    void createCashfreeOrderHandler(req, res);
+  });
+  app.all('/api/payments/verify-order', (req, res) => {
+    void verifyCashfreeOrderHandler(req, res);
+  });
+  app.all('/api/payments/download', (req, res) => {
+    void cashfreeDownloadHandler(req, res);
+  });
 
   app.post('/api/support', async (req, res) => {
     const clientIp = req.ip || 'unknown';
