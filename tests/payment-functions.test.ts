@@ -7,6 +7,7 @@ import { after, before, test } from "node:test";
 import createOrderHandler from "../api/payments/create-order.js";
 import downloadHandler from "../api/payments/download.js";
 import type { ApiRequest } from "../api-lib/cashfree.js";
+import { OFFER_PRICE } from "../src/config/pricing.js";
 
 const originalFetch = globalThis.fetch;
 const originalEnvironment = {
@@ -55,7 +56,7 @@ before(() => {
     if (url.startsWith("https://sandbox.cashfree.com/pg/orders/")) {
       return Response.json({
         order_id: decodeURIComponent(url.split("/").at(-1) || ""),
-        order_amount: 99,
+        order_amount: OFFER_PRICE,
         order_currency: "INR",
         order_status: orderStatus,
       });
@@ -132,8 +133,17 @@ test("order creation uses the server-side course price", async () => {
 
     assert.equal(response.status, 200);
     assert.ok(createdOrder);
-    assert.equal(createdOrder.order_amount, 99);
+    assert.equal(createdOrder.order_amount, OFFER_PRICE);
     assert.equal(createdOrder.order_currency, "INR");
+    const orderMeta = createdOrder.order_meta;
+    assert.equal(
+      typeof orderMeta === "object" &&
+        orderMeta !== null &&
+        "return_url" in orderMeta
+        ? orderMeta.return_url
+        : undefined,
+      "https://growthadda.in/payment-callback?order_id={order_id}",
+    );
     const customerDetails = createdOrder.customer_details;
     assert.equal(
       typeof customerDetails === "object" &&
