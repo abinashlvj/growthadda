@@ -22,6 +22,12 @@ interface CashfreeCheckout {
   client: CashfreeClient;
 }
 
+class CheckoutFlowError extends Error {}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
 function isCashfreeMode(value: unknown): value is "sandbox" | "production" {
   return value === "sandbox" || value === "production";
 }
@@ -51,12 +57,42 @@ function loadCashfreeSdk(): Promise<CashfreeFactory> {
   return cashfreeSdkPromise;
 }
 
+async function readJson(response: Response): Promise<unknown> {
+  try {
+    return await response.json();
+  } catch {
+    return null;
+  }
+}
+
+function getApiError(payload: unknown, fallback: string): string {
+  return isRecord(payload) && typeof payload.error === "string"
+    ? payload.error
+    : fallback;
+}
+
+async function initializeCashfreeCheckout(
+  fallbackMessage: string,
+): Promise<CashfreeCheckout> {
+  const response = await fetch("/api/payments/config");
+  const payload = await readJson(response);
+
+  if (!response.ok) {
+    throw new CheckoutFlowError(getApiError(payload, fallbackMessage));
+  }
+  if (!isRecord(payload) || !isCashfreeMode(payload.mode)) {
+    throw new CheckoutFlowError(fallbackMessage);
+  }
+
+  const factory = await loadCashfreeSdk();
+  return { mode: payload.mode, client: factory({ mode: payload.mode }) };
+}
+
 function isCreateOrderResponse(value: unknown): value is CreateOrderResponse {
-  if (typeof value !== "object" || value === null) return false;
-  const data = value as Record<string, unknown>;
   return (
-    typeof data.paymentSessionId === "string" &&
-    (data.mode === "sandbox" || data.mode === "production")
+    isRecord(value) &&
+    typeof value.paymentSessionId === "string" &&
+    isCashfreeMode(value.mode)
   );
 }
 
@@ -73,39 +109,6 @@ export function CheckoutModal({
   const [error, setError] = useState("");
   const [cashfreeCheckout, setCashfreeCheckout] =
     useState<CashfreeCheckout | null>(null);
-  const [sdkLoadFailed, setSdkLoadFailed] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-
-    fetch("/api/payments/config")
-      .then(async (response) => {
-        const payload: unknown = await response.json();
-        if (
-          !response.ok ||
-          typeof payload !== "object" ||
-          payload === null ||
-          !("mode" in payload) ||
-          !isCashfreeMode(payload.mode)
-        ) {
-          throw new Error("Cashfree checkout is not configured.");
-        }
-        return payload.mode;
-      })
-      .then(async (mode) => ({ mode, factory: await loadCashfreeSdk() }))
-      .then(({ mode, factory }) => {
-        if (active) {
-          setCashfreeCheckout({ mode, client: factory({ mode }) });
-        }
-      })
-      .catch(() => {
-        if (active) setSdkLoadFailed(true);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -125,14 +128,15 @@ export function CheckoutModal({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
-    if (!cashfreeCheckout) {
-      setError(t.modalPaymentError);
-      return;
-    }
     setSubmitting(true);
     setError("");
 
     try {
+      const checkout =
+        cashfreeCheckout ??
+        (await initializeCashfreeCheckout(t.modalPaymentError));
+      if (!cashfreeCheckout) setCashfreeCheckout(checkout);
+
       const response = await fetch("/api/payments/create-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -143,28 +147,23 @@ export function CheckoutModal({
           idempotencyKey: crypto.randomUUID(),
         }),
       });
-      const payload: unknown = await response.json();
+      const payload: unknown = await readJson(response);
 
       if (!response.ok) {
-        const message =
-          typeof payload === "object" &&
-          payload !== null &&
-          "error" in payload &&
-          typeof payload.error === "string"
-            ? payload.error
-            : t.modalPaymentError;
-        throw new Error(message);
+        throw new CheckoutFlowError(
+          getApiError(payload, t.modalPaymentError),
+        );
       }
 
       if (!isCreateOrderResponse(payload)) {
-        throw new Error(t.modalPaymentError);
+        throw new CheckoutFlowError(t.modalPaymentError);
       }
 
-      if (payload.mode !== cashfreeCheckout.mode) {
-        throw new Error(t.modalPaymentError);
+      if (payload.mode !== checkout.mode) {
+        throw new CheckoutFlowError(t.modalPaymentError);
       }
 
-      const checkoutResult = await cashfreeCheckout.client.checkout({
+      const checkoutResult = await checkout.client.checkout({
         paymentSessionId: payload.paymentSessionId,
         redirectTarget: "_self",
       });
@@ -173,7 +172,9 @@ export function CheckoutModal({
       setError(t.modalNotCompleted);
     } catch (caught) {
       setError(
-        caught instanceof Error ? caught.message : t.modalPaymentError,
+        caught instanceof CheckoutFlowError
+          ? caught.message
+          : t.modalPaymentError,
       );
     } finally {
       setSubmitting(false);
@@ -280,12 +281,10 @@ export function CheckoutModal({
           </label>
           <button
             type="submit"
-            disabled={submitting || !cashfreeCheckout}
+            disabled={submitting}
             className="w-full inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change tabular-nums disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
           >
-            {submitting || !cashfreeCheckout
-              ? t.modalSubmitting
-              : t.modalSubmit}
+            {submitting ? t.modalSubmitting : t.modalSubmit}
           </button>
         </form>
 
@@ -303,14 +302,6 @@ export function CheckoutModal({
             className="font-body text-body-sm text-error bg-surface-container rounded-md p-md"
           >
             {error}
-          </p>
-        )}
-        {sdkLoadFailed && !error && (
-          <p
-            role="alert"
-            className="font-body text-body-sm text-error bg-surface-container rounded-md p-md"
-          >
-            {t.modalPaymentError}
           </p>
         )}
       </div>
