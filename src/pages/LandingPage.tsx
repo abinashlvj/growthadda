@@ -5,7 +5,6 @@ import { GrowthAddaLogo } from "../components/GrowthAddaLogo";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { OneTimeOfferModal } from "../components/OneTimeOfferModal";
 import { ResilientImage } from "../components/ResilientImage";
-import { WelcomeAudioModal } from "../components/WelcomeAudioModal";
 import {
   COURSE_PRICING,
   COURSE_PURCHASED_STORAGE_KEY,
@@ -63,8 +62,6 @@ export function LandingPage({
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [checkoutOneTimeOffer, setCheckoutOneTimeOffer] = useState(false);
   const [oneTimeOfferOpen, setOneTimeOfferOpen] = useState(false);
-  const [welcomeOpen, setWelcomeOpen] = useState(false);
-  const [audioPromptHandled, setAudioPromptHandled] = useState(false);
   const [oneTimeOfferSeen, setOneTimeOfferSeen] = useState(() =>
     readStorageFlag(ONE_TIME_OFFER_SEEN_STORAGE_KEY),
   );
@@ -76,7 +73,6 @@ export function LandingPage({
   const [duration, setDuration] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const welcomeHandledRef = useRef(false);
   const checkoutOpenRef = useRef(false);
 
   useEffect(() => {
@@ -87,22 +83,7 @@ export function LandingPage({
     checkoutOpenRef.current = checkoutOpen;
   }, [checkoutOpen]);
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const audioEl = audioRef.current;
-      if (welcomeHandledRef.current) return;
-      if (coursePurchased) return;
-      if (audioEl && !audioEl.paused) return;
-      if (checkoutOpenRef.current) return;
-      setWelcomeOpen(true);
-    }, 3000);
-    return () => window.clearTimeout(timer);
-  }, [coursePurchased]);
-
   const openCheckout = () => {
-    welcomeHandledRef.current = true;
-    setAudioPromptHandled(true);
-    setWelcomeOpen(false);
     setCheckoutOneTimeOffer(false);
     checkoutOpenRef.current = true;
     setCheckoutOpen(true);
@@ -133,34 +114,14 @@ export function LandingPage({
     const audioEl = audioRef.current;
     if (!audioEl) return;
     if (audioEl.paused) {
-      welcomeHandledRef.current = true;
-      setAudioPromptHandled(true);
       void audioEl.play().catch(() => {});
     } else {
       audioEl.pause();
     }
   };
 
-  const handleStartWelcomeAudio = () => {
-    welcomeHandledRef.current = true;
-    setAudioPromptHandled(true);
-    setWelcomeOpen(false);
-    const audioEl = audioRef.current;
-    if (audioEl) {
-      void audioEl.play().catch(() => {});
-    }
-  };
-
-  const handleDismissWelcome = () => {
-    welcomeHandledRef.current = true;
-    setAudioPromptHandled(true);
-    setWelcomeOpen(false);
-  };
-
   useEffect(() => {
     if (
-      !audioPromptHandled ||
-      welcomeOpen ||
       checkoutOpen ||
       oneTimeOfferSeen ||
       coursePurchased
@@ -171,12 +132,10 @@ export function LandingPage({
     const timer = window.setTimeout(showOneTimeOffer, SPECIAL_OFFER_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [
-    audioPromptHandled,
     checkoutOpen,
     coursePurchased,
     oneTimeOfferSeen,
     showOneTimeOffer,
-    welcomeOpen,
   ]);
 
   useEffect(() => {
@@ -184,8 +143,6 @@ export function LandingPage({
       if (
         event.clientY > 0 ||
         event.relatedTarget !== null ||
-        !audioPromptHandled ||
-        welcomeOpen ||
         checkoutOpenRef.current
       ) {
         return;
@@ -196,7 +153,7 @@ export function LandingPage({
 
     document.addEventListener("mouseout", handleExitIntent);
     return () => document.removeEventListener("mouseout", handleExitIntent);
-  }, [audioPromptHandled, showOneTimeOffer, welcomeOpen]);
+  }, [showOneTimeOffer]);
 
   const scrollToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -514,8 +471,6 @@ export function LandingPage({
                       setCurrentTime(e.currentTarget.currentTime);
                     }}
                     onPlay={() => {
-                      welcomeHandledRef.current = true;
-                      setAudioPromptHandled(true);
                       setIsPlaying(true);
                     }}
                     onPause={() => setIsPlaying(false)}
@@ -525,6 +480,10 @@ export function LandingPage({
                     }}
                   />
                 </div>
+
+                <p className="font-body text-body-sm text-on-obsidian-muted">
+                  {t.heroAudioPrompt}
+                </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-sm pt-xs">
                   <p className="font-body text-body-sm text-on-obsidian-muted">
@@ -867,13 +826,6 @@ export function LandingPage({
         lang={lang}
         onClaim={openOneTimeOfferCheckout}
         onDismiss={() => setOneTimeOfferOpen(false)}
-      />
-
-      <WelcomeAudioModal
-        open={welcomeOpen}
-        lang={lang}
-        onStartAudio={handleStartWelcomeAudio}
-        onDismiss={handleDismissWelcome}
       />
     </div>
   );

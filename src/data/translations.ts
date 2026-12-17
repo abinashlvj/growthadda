@@ -52,6 +52,7 @@ export const LANDING_TRANSLATIONS: Record<
     heroCardSwar: string;
     heroCardBadge: string;
     heroAudioTitle: string;
+    heroAudioPrompt: string;
     heroCardNote: string;
     heroCardPrice: string;
     heroImgAlt: string;
@@ -161,6 +162,8 @@ export const LANDING_TRANSLATIONS: Record<
     heroCardSwar: "सा • रे • ग • म • प • ध • नि",
     heroCardBadge: "Course का Audio Intro",
     heroAudioTitle: "सुनें: 4 दिन के Course का छोटा सा परिचय",
+    heroAudioPrompt:
+      "Course के बारे में और जानने के लिए Play button दबाकर audio सुनें।",
     heroCardNote: "Payment के तुरंत बाद PDF Workbook download करें",
     heroCardPrice: `सिर्फ ${formattedOfferPrice}`,
     heroImgAlt: "Harmonium बजाते हुए musician का illustration",
@@ -287,6 +290,7 @@ export const LANDING_TRANSLATIONS: Record<
     heroCardSwar: "Sa • Re • Ga • Ma • Pa • Dha • Ni",
     heroCardBadge: "Course Audio Intro",
     heroAudioTitle: "Listen: 4-Day Alankar Course Overview",
+    heroAudioPrompt: "Press Play to hear more about the course.",
     heroCardNote: "Download the full PDF workbook right after payment",
     heroCardPrice: `Only ${formattedOfferPrice}`,
     heroImgAlt: "Musician playing harmonium illustration",
