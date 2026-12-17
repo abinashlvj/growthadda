@@ -30,6 +30,7 @@ export default async function handler(
     writeJson(response, 200, {
       orderId: order.order_id,
       status: order.order_status,
+      amount: order.order_amount,
     });
   } catch (error) {
     if (error instanceof PaymentConfigurationError) {

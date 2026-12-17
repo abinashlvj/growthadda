@@ -116,6 +116,14 @@ export const LANDING_TRANSLATIONS: Record<
     modalSuccess: string;
     modalPaymentError: string;
     modalNotCompleted: string;
+    oneTimeOfferBadge: string;
+    oneTimeOfferTitle: string;
+    oneTimeOfferDescription: string;
+    oneTimeOfferClaim: string;
+    oneTimeOfferDismiss: string;
+    oneTimeOfferDisclaimer: string;
+    oneTimeOfferClose: string;
+    oneTimeOfferCheckoutSubmit: string;
     welcomeBadge: string;
     welcomeTitle: string;
     welcomeDesc: string;
@@ -229,6 +237,16 @@ export const LANDING_TRANSLATIONS: Record<
     modalPaymentError: "Checkout शुरू नहीं हो सका। कृपया फिर से कोशिश करें।",
     modalNotCompleted:
       "पेमेंट पूरा नहीं हुआ। आप चाहें तो फिर से कोशिश कर सकते हैं।",
+    oneTimeOfferBadge: "आपके लिए खास • सिर्फ एक बार ke liye",
+    oneTimeOfferTitle: "आपके लिए एक खास कीमत",
+    oneTimeOfferDescription:
+      "आपने कोर्स में रुचि दिखाई है। लाइफटाइम PDF वर्कबुक अभी खास कीमत पर लें।",
+    oneTimeOfferClaim: `${COURSE_PRICING.formattedOneTimeOfferPrice} में ऑफर लें`,
+    oneTimeOfferDismiss: "अभी नहीं",
+    oneTimeOfferDisclaimer:
+      "अगर आप यह ऑफर Miss करते हैं, तो यह दोबारा नहीं दिखेगा।",
+    oneTimeOfferClose: "एक बार के ऑफर को बंद करें",
+    oneTimeOfferCheckoutSubmit: `${COURSE_PRICING.formattedOneTimeOfferPrice} भुगतान करें — कोर्स डाउनलोड करें`,
     welcomeBadge: "कोर्स की पूरी जानकारी • ऑडियो गाइड",
     welcomeTitle: "इस कोर्स के बारे में जानने के लिए सुनें",
     welcomeDesc:
@@ -346,6 +364,16 @@ export const LANDING_TRANSLATIONS: Record<
     modalPaymentError: "Could not start checkout. Please try again.",
     modalNotCompleted:
       "Payment was not completed. You can try again whenever you're ready.",
+    oneTimeOfferBadge: "EXCLUSIVE • ONE TIME ONLY",
+    oneTimeOfferTitle: "आपके लिए एक खास कीमत",
+    oneTimeOfferDescription:
+      "Since you’re interested in the course, get lifetime PDF workbook access for this special price.",
+    oneTimeOfferClaim: `Claim the ${COURSE_PRICING.formattedOneTimeOfferPrice} offer`,
+    oneTimeOfferDismiss: "No thanks",
+    oneTimeOfferDisclaimer:
+      "If you close this offer, it won’t appear again to you.",
+    oneTimeOfferClose: "Close one-time offer",
+    oneTimeOfferCheckoutSubmit: `Pay ${COURSE_PRICING.formattedOneTimeOfferPrice} — Download Course`,
     welcomeBadge: "About This Course • Audio Guide",
     welcomeTitle: "Listen to Know About This Course",
     welcomeDesc:

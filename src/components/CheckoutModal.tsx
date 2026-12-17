@@ -6,6 +6,7 @@ import type { Lang } from "../types";
 interface CheckoutModalProps {
   open: boolean;
   lang: Lang;
+  oneTimeOffer?: boolean;
   onClose: () => void;
 }
 
@@ -99,6 +100,7 @@ function isCreateOrderResponse(value: unknown): value is CreateOrderResponse {
 export function CheckoutModal({
   open,
   lang,
+  oneTimeOffer = false,
   onClose,
 }: CheckoutModalProps) {
   const t = LANDING_TRANSLATIONS[lang];
@@ -144,6 +146,7 @@ export function CheckoutModal({
           name,
           email,
           phone,
+          oneTimeOffer,
           idempotencyKey: crypto.randomUUID(),
         }),
       });
@@ -195,7 +198,7 @@ export function CheckoutModal({
         <div className="flex items-start justify-between gap-md">
           <div>
             <span className="font-label text-label-sm text-secondary uppercase">
-              {t.modalEyebrow}
+              {oneTimeOffer ? t.oneTimeOfferBadge : t.modalEyebrow}
             </span>
             <h3
               id="checkout-title"
@@ -226,10 +229,14 @@ export function CheckoutModal({
           </span>
           <div className="flex items-baseline gap-xs shrink-0">
             <span className="font-body text-body-sm text-on-surface-variant line-through tabular-nums">
-              {COURSE_PRICING.formattedActualPrice}
+              {oneTimeOffer
+                ? COURSE_PRICING.formattedOfferPrice
+                : COURSE_PRICING.formattedActualPrice}
             </span>
             <span className="font-headline text-title-lg text-primary tabular-nums">
-              {COURSE_PRICING.formattedOfferPrice}
+              {oneTimeOffer
+                ? COURSE_PRICING.formattedOneTimeOfferPrice
+                : COURSE_PRICING.formattedOfferPrice}
             </span>
           </div>
         </div>
@@ -284,7 +291,11 @@ export function CheckoutModal({
             disabled={submitting}
             className="w-full inline-flex items-center justify-center gap-xs px-lg py-md rounded-full bg-secondary-container text-on-secondary-container font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change tabular-nums disabled:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-container"
           >
-            {submitting ? t.modalSubmitting : t.modalSubmit}
+            {submitting
+              ? t.modalSubmitting
+              : oneTimeOffer
+                ? t.oneTimeOfferCheckoutSubmit
+                : t.modalSubmit}
           </button>
         </form>
 

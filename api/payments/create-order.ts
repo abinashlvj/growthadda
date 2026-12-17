@@ -48,6 +48,15 @@ export default async function handler(
     typeof request.body.idempotencyKey === "string"
       ? request.body.idempotencyKey
       : "";
+  const oneTimeOffer = request.body.oneTimeOffer === true;
+
+  if (
+    "oneTimeOffer" in request.body &&
+    typeof request.body.oneTimeOffer !== "boolean"
+  ) {
+    writeJson(response, 400, { error: "Invalid checkout offer." });
+    return;
+  }
 
   if (!name || name.length > 120) {
     writeJson(response, 400, { error: "Please enter a valid name." });
@@ -83,6 +92,7 @@ export default async function handler(
       phone: normalizedPhone,
       returnUrl: `${getPublicSiteUrl()}/payment-callback?order_id={order_id}`,
       idempotencyKey,
+      oneTimeOffer,
     });
 
     writeJson(response, 200, {

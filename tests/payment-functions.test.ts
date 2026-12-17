@@ -6,8 +6,12 @@ import type { AddressInfo } from "node:net";
 import { after, before, test } from "node:test";
 import createOrderHandler from "../api/payments/create-order.js";
 import downloadHandler from "../api/payments/download.js";
+import verifyOrderHandler from "../api/payments/verify-order.js";
 import type { ApiRequest } from "../api-lib/cashfree.js";
-import { OFFER_PRICE } from "../src/config/pricing.js";
+import {
+  OFFER_PRICE,
+  ONE_TIME_OFFER_PRICE,
+} from "../src/config/pricing.js";
 
 const originalFetch = globalThis.fetch;
 const originalEnvironment = {
@@ -18,6 +22,7 @@ const originalEnvironment = {
 };
 
 let orderStatus = "ACTIVE";
+let orderAmount = OFFER_PRICE;
 const receivedCreateOrder: { value: Record<string, unknown> | null } = {
   value: null,
 };
@@ -56,7 +61,7 @@ before(() => {
     if (url.startsWith("https://sandbox.cashfree.com/pg/orders/")) {
       return Response.json({
         order_id: decodeURIComponent(url.split("/").at(-1) || ""),
-        order_amount: OFFER_PRICE,
+        order_amount: orderAmount,
         order_currency: "INR",
         order_status: orderStatus,
       });
@@ -116,6 +121,7 @@ async function startHandlerServer(
 
 test("order creation uses the server-side course price", async () => {
   receivedCreateOrder.value = null;
+  orderAmount = OFFER_PRICE;
   const server = await startHandlerServer(createOrderHandler, {
     name: "Test Learner",
     email: "learner@example.com",
@@ -163,8 +169,54 @@ test("order creation uses the server-side course price", async () => {
   }
 });
 
+test("one-time offer order uses the server-side special price", async () => {
+  receivedCreateOrder.value = null;
+  const server = await startHandlerServer(createOrderHandler, {
+    name: "Test Learner",
+    email: "learner@example.com",
+    phone: "+91 98765 43210",
+    oneTimeOffer: true,
+    idempotencyKey: randomUUID(),
+  });
+
+  try {
+    const response = await originalFetch(`${server.url}/api/payments/create-order`, {
+      method: "POST",
+    });
+    const createdOrder = getReceivedCreateOrder();
+
+    assert.equal(response.status, 200);
+    assert.equal(createdOrder?.order_amount, ONE_TIME_OFFER_PRICE);
+  } finally {
+    await server.close();
+  }
+});
+
+test("payment verification returns the actual one-time offer amount", async () => {
+  orderStatus = "PAID";
+  orderAmount = ONE_TIME_OFFER_PRICE;
+  const server = await startHandlerServer(verifyOrderHandler);
+  const orderId = `ga_${"c".repeat(32)}`;
+
+  try {
+    const response = await originalFetch(
+      `${server.url}/api/payments/verify-order?order_id=${orderId}`,
+    );
+
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+      orderId,
+      status: "PAID",
+      amount: ONE_TIME_OFFER_PRICE,
+    });
+  } finally {
+    await server.close();
+  }
+});
+
 test("PDF download is denied until Cashfree confirms a paid order", async () => {
   orderStatus = "ACTIVE";
+  orderAmount = OFFER_PRICE;
   const server = await startHandlerServer(downloadHandler);
   const orderId = `ga_${"a".repeat(32)}`;
 
@@ -181,6 +233,7 @@ test("PDF download is denied until Cashfree confirms a paid order", async () => 
 
 test("PDF download is served only after Cashfree confirms a paid order", async () => {
   orderStatus = "PAID";
+  orderAmount = ONE_TIME_OFFER_PRICE;
   const server = await startHandlerServer(downloadHandler);
   const orderId = `ga_${"b".repeat(32)}`;
 

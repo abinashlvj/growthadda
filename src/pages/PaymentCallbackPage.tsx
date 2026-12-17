@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ResilientImage } from "../components/ResilientImage";
 import { SubpageHeader } from "../components/SubpageHeader";
-import { COURSE_PRICING } from "../config/pricing";
+import {
+  COURSE_PRICING,
+  COURSE_PURCHASED_STORAGE_KEY,
+} from "../config/pricing";
 import { CALLBACK_TRANSLATIONS } from "../data/translations";
 import type { Lang, NavigateFn } from "../types";
 
@@ -26,6 +29,7 @@ export function PaymentCallbackPage({
 }: PaymentCallbackPageProps) {
   const t = CALLBACK_TRANSLATIONS[lang];
   const [paymentState, setPaymentState] = useState<PaymentState>("checking");
+  const [orderAmount, setOrderAmount] = useState<number | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const autoDownloadedRef = useRef(false);
 
@@ -52,13 +56,19 @@ export function PaymentCallbackPage({
     fetch(`/api/payments/verify-order?order_id=${encodeURIComponent(orderId)}`)
       .then(async (response) => {
         const payload: unknown = await response.json();
-        if (!response.ok || !isRecord(payload)) {
+        if (
+          !response.ok ||
+          !isRecord(payload) ||
+          typeof payload.amount !== "number" ||
+          !Number.isFinite(payload.amount)
+        ) {
           throw new Error("Payment verification request failed.");
         }
-        return payload.status;
+        return { status: payload.status, amount: payload.amount };
       })
-      .then((status) => {
+      .then(({ status, amount }) => {
         if (!active) return;
+        setOrderAmount(amount);
         if (status === "PAID") {
           setPaymentState("paid");
         } else if (status === "ACTIVE") {
@@ -75,6 +85,15 @@ export function PaymentCallbackPage({
       active = false;
     };
   }, [orderId, retryCount]);
+
+  useEffect(() => {
+    if (paymentState !== "paid") return;
+    try {
+      window.localStorage.setItem(COURSE_PURCHASED_STORAGE_KEY, "1");
+    } catch (error) {
+      console.warn("Unable to save course purchase state.", error);
+    }
+  }, [paymentState]);
 
   useEffect(() => {
     if (paymentState !== "paid" || !orderId || autoDownloadedRef.current) return;
@@ -119,6 +138,14 @@ export function PaymentCallbackPage({
           : paymentState === "error"
             ? t.errorDownloadText
             : t.verifyingDownload;
+
+  const formattedAmount =
+    orderAmount === null
+      ? COURSE_PRICING.formattedOfferAmountWithDecimals
+      : `₹${orderAmount.toLocaleString("en-IN", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })}`;
 
   const canRetry =
     paymentState === "pending" ||
@@ -190,7 +217,7 @@ export function PaymentCallbackPage({
                     {t.amountLabel}
                   </span>
                   <span className="font-mono text-mono-md text-on-obsidian tabular-nums">
-                    {COURSE_PRICING.formattedOfferAmountWithDecimals}
+                    {formattedAmount}
                   </span>
                 </div>
                 <div className="flex justify-between gap-sm font-body text-body-sm">

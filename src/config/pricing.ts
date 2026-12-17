@@ -5,6 +5,9 @@
  */
 export const ACTUAL_PRICE = 1999;
 export const OFFER_PRICE = 399;
+export const ONE_TIME_OFFER_PRICE = 99;
+export const ONE_TIME_OFFER_SEEN_STORAGE_KEY = "ga_one_time_offer_seen_v1";
+export const COURSE_PURCHASED_STORAGE_KEY = "ga_course_purchased_v1";
 
 export const DISCOUNT_PERCENT =
   ACTUAL_PRICE > 0 && ACTUAL_PRICE > OFFER_PRICE
@@ -27,5 +30,7 @@ export const COURSE_PRICING = {
   })}`,
   discountLabelEn: `${DISCOUNT_PERCENT}% OFF`,
   discountLabelHi: `${DISCOUNT_PERCENT}% छूट`,
+  oneTimeOfferPrice: ONE_TIME_OFFER_PRICE,
+  formattedOneTimeOfferPrice: formatInr(ONE_TIME_OFFER_PRICE),
   defaultTxnId: `GA-PAY-20261213-${OFFER_PRICE}`,
 } as const;

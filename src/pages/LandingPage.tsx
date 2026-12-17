@@ -1,11 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckoutModal } from "../components/CheckoutModal";
 import { Footer } from "../components/Footer";
 import { GrowthAddaLogo } from "../components/GrowthAddaLogo";
 import { LanguageToggle } from "../components/LanguageToggle";
+import { OneTimeOfferModal } from "../components/OneTimeOfferModal";
 import { ResilientImage } from "../components/ResilientImage";
 import { WelcomeAudioModal } from "../components/WelcomeAudioModal";
-import { COURSE_PRICING } from "../config/pricing";
+import {
+  COURSE_PRICING,
+  COURSE_PURCHASED_STORAGE_KEY,
+  ONE_TIME_OFFER_SEEN_STORAGE_KEY,
+} from "../config/pricing";
 import { COURSE_IMAGES, LANDING_TRANSLATIONS } from "../data/translations";
 import type { Lang, NavigateFn } from "../types";
 
@@ -13,6 +18,31 @@ interface LandingPageProps {
   lang: Lang;
   onChangeLang: (lang: Lang) => void;
   onNavigate: NavigateFn;
+}
+
+const SPECIAL_OFFER_DELAY_MS = 15_000;
+
+function readStorageFlag(key: string): boolean {
+  try {
+    return window.localStorage.getItem(key) === "1";
+  } catch (error) {
+    console.warn(
+      "Unable to read one-time offer state from local storage.",
+      error,
+    );
+    return false;
+  }
+}
+
+function writeStorageFlag(key: string): void {
+  try {
+    window.localStorage.setItem(key, "1");
+  } catch (error) {
+    console.warn(
+      "Unable to save one-time offer state to local storage.",
+      error,
+    );
+  }
 }
 
 function formatAudioTime(sec: number): string {
@@ -31,7 +61,16 @@ export function LandingPage({
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutOneTimeOffer, setCheckoutOneTimeOffer] = useState(false);
+  const [oneTimeOfferOpen, setOneTimeOfferOpen] = useState(false);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [audioPromptHandled, setAudioPromptHandled] = useState(false);
+  const [oneTimeOfferSeen, setOneTimeOfferSeen] = useState(() =>
+    readStorageFlag(ONE_TIME_OFFER_SEEN_STORAGE_KEY),
+  );
+  const [coursePurchased, setCoursePurchased] = useState(() =>
+    readStorageFlag(COURSE_PURCHASED_STORAGE_KEY),
+  );
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -52,17 +91,42 @@ export function LandingPage({
     const timer = window.setTimeout(() => {
       const audioEl = audioRef.current;
       if (welcomeHandledRef.current) return;
+      if (coursePurchased) return;
       if (audioEl && !audioEl.paused) return;
       if (checkoutOpenRef.current) return;
       setWelcomeOpen(true);
-    }, 5000);
+    }, 3000);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [coursePurchased]);
 
   const openCheckout = () => {
     welcomeHandledRef.current = true;
+    setAudioPromptHandled(true);
     setWelcomeOpen(false);
+    setCheckoutOneTimeOffer(false);
+    checkoutOpenRef.current = true;
     setCheckoutOpen(true);
+  };
+
+  const showOneTimeOffer = useCallback(() => {
+    if (oneTimeOfferSeen || coursePurchased || checkoutOpenRef.current) return;
+
+    setOneTimeOfferSeen(true);
+    writeStorageFlag(ONE_TIME_OFFER_SEEN_STORAGE_KEY);
+    setOneTimeOfferOpen(true);
+  }, [coursePurchased, oneTimeOfferSeen]);
+
+  const openOneTimeOfferCheckout = () => {
+    setOneTimeOfferOpen(false);
+    setCheckoutOneTimeOffer(true);
+    checkoutOpenRef.current = true;
+    setCheckoutOpen(true);
+  };
+
+  const closeCheckout = () => {
+    checkoutOpenRef.current = false;
+    setCheckoutOpen(false);
+    setCheckoutOneTimeOffer(false);
   };
 
   const handleToggleAudio = () => {
@@ -70,6 +134,7 @@ export function LandingPage({
     if (!audioEl) return;
     if (audioEl.paused) {
       welcomeHandledRef.current = true;
+      setAudioPromptHandled(true);
       void audioEl.play().catch(() => {});
     } else {
       audioEl.pause();
@@ -78,6 +143,7 @@ export function LandingPage({
 
   const handleStartWelcomeAudio = () => {
     welcomeHandledRef.current = true;
+    setAudioPromptHandled(true);
     setWelcomeOpen(false);
     const audioEl = audioRef.current;
     if (audioEl) {
@@ -87,8 +153,50 @@ export function LandingPage({
 
   const handleDismissWelcome = () => {
     welcomeHandledRef.current = true;
+    setAudioPromptHandled(true);
     setWelcomeOpen(false);
   };
+
+  useEffect(() => {
+    if (
+      !audioPromptHandled ||
+      welcomeOpen ||
+      checkoutOpen ||
+      oneTimeOfferSeen ||
+      coursePurchased
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(showOneTimeOffer, SPECIAL_OFFER_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [
+    audioPromptHandled,
+    checkoutOpen,
+    coursePurchased,
+    oneTimeOfferSeen,
+    showOneTimeOffer,
+    welcomeOpen,
+  ]);
+
+  useEffect(() => {
+    const handleExitIntent = (event: MouseEvent) => {
+      if (
+        event.clientY > 0 ||
+        event.relatedTarget !== null ||
+        !audioPromptHandled ||
+        welcomeOpen ||
+        checkoutOpenRef.current
+      ) {
+        return;
+      }
+
+      showOneTimeOffer();
+    };
+
+    document.addEventListener("mouseout", handleExitIntent);
+    return () => document.removeEventListener("mouseout", handleExitIntent);
+  }, [audioPromptHandled, showOneTimeOffer, welcomeOpen]);
 
   const scrollToSection = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -407,6 +515,7 @@ export function LandingPage({
                     }}
                     onPlay={() => {
                       welcomeHandledRef.current = true;
+                      setAudioPromptHandled(true);
                       setIsPlaying(true);
                     }}
                     onPause={() => setIsPlaying(false)}
@@ -749,7 +858,15 @@ export function LandingPage({
       <CheckoutModal
         open={checkoutOpen}
         lang={lang}
-        onClose={() => setCheckoutOpen(false)}
+        oneTimeOffer={checkoutOneTimeOffer}
+        onClose={closeCheckout}
+      />
+
+      <OneTimeOfferModal
+        open={oneTimeOfferOpen}
+        lang={lang}
+        onClaim={openOneTimeOfferCheckout}
+        onDismiss={() => setOneTimeOfferOpen(false)}
       />
 
       <WelcomeAudioModal

@@ -1,6 +1,9 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomUUID } from "node:crypto";
-import { OFFER_PRICE } from "../src/config/pricing.js";
+import {
+  OFFER_PRICE,
+  ONE_TIME_OFFER_PRICE,
+} from "../src/config/pricing.js";
 
 export type CashfreeMode = "sandbox" | "production";
 
@@ -159,16 +162,18 @@ export async function createCashfreeOrder(
     phone: string;
     returnUrl: string;
     idempotencyKey: string;
+    oneTimeOffer: boolean;
   },
 ): Promise<{ order: CashfreeOrder; mode: CashfreeMode }> {
   const mode = readCashfreeMode();
+  const amount = input.oneTimeOffer ? ONE_TIME_OFFER_PRICE : OFFER_PRICE;
   const order = parseCashfreeOrder(
     await cashfreeRequest("/orders", {
       method: "POST",
       headers: { "x-idempotency-key": input.idempotencyKey },
       body: JSON.stringify({
         order_id: `ga_${randomUUID().replaceAll("-", "")}`,
-        order_amount: OFFER_PRICE,
+        order_amount: amount,
         order_currency: "INR",
         customer_details: {
           customer_id: `ga_${randomUUID()}`,
@@ -184,6 +189,10 @@ export async function createCashfreeOrder(
     }),
   );
 
+  if (order.order_amount !== amount || order.order_currency !== "INR") {
+    throw new Error("Cashfree order amount did not match the requested course price.");
+  }
+
   if (!order.payment_session_id) {
     throw new Error("Cashfree did not return a payment session.");
   }
@@ -197,7 +206,8 @@ export async function fetchCashfreeOrder(orderId: string): Promise<CashfreeOrder
   );
 
   if (
-    order.order_amount !== OFFER_PRICE ||
+    (order.order_amount !== OFFER_PRICE &&
+      order.order_amount !== ONE_TIME_OFFER_PRICE) ||
     order.order_currency !== "INR"
   ) {
     throw new Error("Cashfree order amount did not match the course price.");
