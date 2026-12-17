@@ -171,7 +171,8 @@ export const LANDING_TRANSLATIONS: Record<
     benefitsImgAlt:
       "Students Growth Adda की मदद से Harmonium और Piano practice करते हुए",
     ben1Title: "उंगलियों की speed और control",
-    ben1Desc: "हर pattern को 5 बार practice करें, ताकि उंगलियां न अटकें और rhythm बनी रहे।",
+    ben1Desc:
+      "हर pattern को 5 बार practice करें, ताकि उंगलियां न अटकें और rhythm बनी रहे।",
     ben2Title: "Harmonium और Piano — दोनों",
     ben2Desc:
       "Workbook में C# (काली 1) Harmonium और C Natural Piano के अलग fingering charts हैं।",
@@ -205,7 +206,8 @@ export const LANDING_TRANSLATIONS: Record<
     planFeat4: "4-day progress tracker और Raga roadmap",
     planFeat5: "पूरी PDF Workbook — download करें और offline practice करें",
     planCta: `अभी खरीदें — ${formattedOfferPrice}`,
-    faqImgAlt: "Music practice notebook, Harmonium और headphones का illustration",
+    faqImgAlt:
+      "Music practice notebook, Harmonium और headphones का illustration",
     faqCardTitle: "आज से अपनी music practice शुरू करें",
     faqCardDesc:
       "Payment के तुरंत बाद PDF download करें। एक बार खरीदें और कभी भी offline practice करें।",
@@ -251,7 +253,7 @@ export const LANDING_TRANSLATIONS: Record<
     welcomeTitle: "Course के बारे में जानने के लिए सुनें",
     welcomeDesc:
       "इस छोटे audio में जानें कि 4 दिन • 35 Powerful Alankars Workbook में क्या है और आप practice कैसे शुरू कर सकते हैं।",
-    welcomeCta: "हां, सुनें",
+    welcomeCta: "Play Audio",
     welcomeSkip: "अभी नहीं",
   },
   en: {
@@ -574,15 +576,13 @@ export const CALLBACK_TRANSLATIONS: Record<
     step1Bold: "5 मिनट",
     step1Post:
       " practice के लिए निकालें। Harmonium पर C# (काली 1), या Piano पर C Natural को अपना Sa set करें।",
-    step2Pre:
-      "Day 1 के 6 Alankar को उंगलियां हल्की मोड़कर, steady rhythm में ",
+    step2Pre: "Day 1 के 6 Alankar को उंगलियां हल्की मोड़कर, steady rhythm में ",
     step2Bold: "5 बार",
     step2Post: " practice करें।",
     step3:
       "हर दिन की practice के बाद PDF के page 7 पर दिए 4-day progress tracker में tick करें।",
     reviewCurriculum: "4 दिन का course plan online देखें",
-    footerCopy:
-      `© ${new Date().getFullYear()} Growth Adda. Practice जारी रखें • Regular रहें • Music का मज़ा लें।`,
+    footerCopy: `© ${new Date().getFullYear()} Growth Adda. Practice जारी रखें • Regular रहें • Music का मज़ा लें।`,
     footerCourse: "4 दिन • 35 Powerful Alankars",
     verifyingBadge: "Cashfree पर check हो रहा है...",
     verifyingHeading: "आपका payment verify हो रहा है...",
