@@ -3,8 +3,8 @@
  * Updating ACTUAL_PRICE or OFFER_PRICE here updates every price label
  * and automatically recalculates DISCOUNT_PERCENT across the app.
  */
-export const ACTUAL_PRICE = 499;
-export const OFFER_PRICE = 9;
+export const ACTUAL_PRICE = 1999;
+export const OFFER_PRICE = 399;
 
 export const DISCOUNT_PERCENT =
   ACTUAL_PRICE > 0 && ACTUAL_PRICE > OFFER_PRICE
