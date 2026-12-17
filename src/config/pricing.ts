@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the course PDF pricing.
  * Updating ACTUAL_PRICE or OFFER_PRICE here updates every price label
- * and automatically recalculates DISCOUNT_PERCENT across the app.
+ * and automatically recalculates DISCOUNT_PERCENT across the app. c
  */
 export const ACTUAL_PRICE = 1999;
 export const OFFER_PRICE = 399;
