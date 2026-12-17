@@ -10,7 +10,7 @@ import verifyOrderHandler from "../api/payments/verify-order.js";
 import type { ApiRequest } from "../api-lib/cashfree.js";
 import {
   OFFER_PRICE,
-  ONE_TIME_OFFER_PRICE,
+  SUPPORTED_COURSE_PRICES,
 } from "../src/config/pricing.js";
 
 const originalFetch = globalThis.fetch;
@@ -186,29 +186,31 @@ test("one-time offer order uses the server-side special price", async () => {
     const createdOrder = getReceivedCreateOrder();
 
     assert.equal(response.status, 200);
-    assert.equal(createdOrder?.order_amount, ONE_TIME_OFFER_PRICE);
+    assert.equal(createdOrder?.order_amount, SUPPORTED_COURSE_PRICES[1]);
   } finally {
     await server.close();
   }
 });
 
-test("payment verification returns the actual one-time offer amount", async () => {
+test("payment verification accepts current and legacy course prices", async () => {
   orderStatus = "PAID";
-  orderAmount = ONE_TIME_OFFER_PRICE;
   const server = await startHandlerServer(verifyOrderHandler);
   const orderId = `ga_${"c".repeat(32)}`;
 
   try {
-    const response = await originalFetch(
-      `${server.url}/api/payments/verify-order?order_id=${orderId}`,
-    );
+    for (const amount of SUPPORTED_COURSE_PRICES) {
+      orderAmount = amount;
+      const response = await originalFetch(
+        `${server.url}/api/payments/verify-order?order_id=${orderId}`,
+      );
 
-    assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), {
-      orderId,
-      status: "PAID",
-      amount: ONE_TIME_OFFER_PRICE,
-    });
+      assert.equal(response.status, 200);
+      assert.deepEqual(await response.json(), {
+        orderId,
+        status: "PAID",
+        amount,
+      });
+    }
   } finally {
     await server.close();
   }
@@ -231,25 +233,27 @@ test("PDF download is denied until Cashfree confirms a paid order", async () => 
   }
 });
 
-test("PDF download is served only after Cashfree confirms a paid order", async () => {
+test("PDF download supports all current and legacy prices after payment", async () => {
   orderStatus = "PAID";
-  orderAmount = ONE_TIME_OFFER_PRICE;
   const server = await startHandlerServer(downloadHandler);
-  const orderId = `ga_${"b".repeat(32)}`;
 
   try {
-    const response = await originalFetch(
-      `${server.url}/api/payments/download?order_id=${orderId}`,
-    );
-    const pdf = Buffer.from(await response.arrayBuffer());
+    for (const [index, amount] of SUPPORTED_COURSE_PRICES.entries()) {
+      orderAmount = amount;
+      const orderId = `ga_${String(index + 1).repeat(32)}`;
+      const response = await originalFetch(
+        `${server.url}/api/payments/download?order_id=${orderId}`,
+      );
+      const pdf = Buffer.from(await response.arrayBuffer());
 
-    assert.equal(response.status, 200);
-    assert.equal(response.headers.get("content-type"), "application/pdf");
-    assert.match(
-      response.headers.get("content-disposition") || "",
-      /4-Days-35-Powerful-Alankars\.pdf/,
-    );
-    assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("content-type"), "application/pdf");
+      assert.match(
+        response.headers.get("content-disposition") || "",
+        /4-Days-35-Powerful-Alankars\.pdf/,
+      );
+      assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
+    }
   } finally {
     await server.close();
   }

@@ -1,8 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomUUID } from "node:crypto";
 import {
-  OFFER_PRICE,
-  ONE_TIME_OFFER_PRICE,
+  SUPPORTED_COURSE_PRICES,
 } from "../src/config/pricing.js";
 
 export type CashfreeMode = "sandbox" | "production";
@@ -166,7 +165,9 @@ export async function createCashfreeOrder(
   },
 ): Promise<{ order: CashfreeOrder; mode: CashfreeMode }> {
   const mode = readCashfreeMode();
-  const amount = input.oneTimeOffer ? ONE_TIME_OFFER_PRICE : OFFER_PRICE;
+  const amount = input.oneTimeOffer
+    ? SUPPORTED_COURSE_PRICES[1]
+    : SUPPORTED_COURSE_PRICES[0];
   const order = parseCashfreeOrder(
     await cashfreeRequest("/orders", {
       method: "POST",
@@ -206,8 +207,7 @@ export async function fetchCashfreeOrder(orderId: string): Promise<CashfreeOrder
   );
 
   if (
-    (order.order_amount !== OFFER_PRICE &&
-      order.order_amount !== ONE_TIME_OFFER_PRICE) ||
+    !SUPPORTED_COURSE_PRICES.some((price) => price === order.order_amount) ||
     order.order_currency !== "INR"
   ) {
     throw new Error("Cashfree order amount did not match the course price.");
