@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -17,6 +17,9 @@ import './CareerBlueprint.css';
 
 type PaymentState = 'checking' | 'paid' | 'pending' | 'failed' | 'error';
 
+const PAYMENT_STATUS_POLL_INTERVAL_MS = 5000;
+const MAX_AUTOMATIC_PAYMENT_RETRIES = 12;
+
 interface CareerBlueprintPaymentStatusPageProps {
   search: string;
 }
@@ -30,7 +33,10 @@ export function CareerBlueprintPaymentStatusPage({
 }: CareerBlueprintPaymentStatusPageProps) {
   const [paymentState, setPaymentState] = useState<PaymentState>('checking');
   const [orderAmount, setOrderAmount] = useState<number | null>(null);
+  const [verifiedPaidOrderId, setVerifiedPaidOrderId] = useState('');
   const [retryCount, setRetryCount] = useState(0);
+  const downloadLinkRef = useRef<HTMLAnchorElement>(null);
+  const autoDownloadOrderIdRef = useRef('');
 
   const orderId = useMemo(
     () => new URLSearchParams(search).get('order_id')?.trim() || '',
@@ -43,7 +49,10 @@ export function CareerBlueprintPaymentStatusPage({
 
   useEffect(() => {
     let active = true;
+    let pollTimer: number | null = null;
+    let retriesRemaining = MAX_AUTOMATIC_PAYMENT_RETRIES;
     if (!orderId) {
+      setVerifiedPaidOrderId('');
       setPaymentState('failed');
       return () => {
         active = false;
@@ -51,10 +60,13 @@ export function CareerBlueprintPaymentStatusPage({
     }
 
     setPaymentState('checking');
-    fetch(
-      `/api/payments/career-blueprint/verify-order?order_id=${encodeURIComponent(orderId)}`,
-    )
-      .then(async (response) => {
+    setVerifiedPaidOrderId('');
+
+    const verifyPayment = async () => {
+      try {
+        const response = await fetch(
+          `/api/payments/career-blueprint/verify-order?order_id=${encodeURIComponent(orderId)}`,
+        );
         const payload: unknown = await response.json();
         if (
           !response.ok ||
@@ -64,23 +76,53 @@ export function CareerBlueprintPaymentStatusPage({
         ) {
           throw new Error('Payment verification request failed.');
         }
-        return { status: payload.status, amount: payload.amount };
-      })
-      .then(({ status, amount }) => {
         if (!active) return;
-        setOrderAmount(amount);
-        if (status === 'PAID') setPaymentState('paid');
-        else if (status === 'ACTIVE') setPaymentState('pending');
-        else setPaymentState('failed');
-      })
-      .catch(() => {
+
+        setOrderAmount(payload.amount);
+        if (payload.status === 'PAID') {
+          setVerifiedPaidOrderId(orderId);
+          setPaymentState('paid');
+        } else if (payload.status === 'ACTIVE') {
+          setPaymentState('pending');
+          if (retriesRemaining > 0) {
+            retriesRemaining -= 1;
+            pollTimer = window.setTimeout(
+              () => void verifyPayment(),
+              PAYMENT_STATUS_POLL_INTERVAL_MS,
+            );
+          }
+        } else {
+          setPaymentState('failed');
+        }
+      } catch {
         if (active) setPaymentState('error');
-      });
+      }
+    };
+
+    void verifyPayment();
 
     return () => {
       active = false;
+      if (pollTimer !== null) window.clearTimeout(pollTimer);
     };
   }, [orderId, retryCount]);
+
+  const isPaid =
+    paymentState === 'paid' && verifiedPaidOrderId === orderId;
+
+  useEffect(() => {
+    if (
+      !isPaid ||
+      !orderId ||
+      autoDownloadOrderIdRef.current === orderId ||
+      !downloadLinkRef.current
+    ) {
+      return;
+    }
+
+    autoDownloadOrderIdRef.current = orderId;
+    downloadLinkRef.current.click();
+  }, [isPaid, orderId]);
 
   const formattedAmount =
     orderAmount === null
@@ -89,14 +131,14 @@ export function CareerBlueprintPaymentStatusPage({
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })}`;
-  const isPaid = paymentState === 'paid';
   const canRetry =
-    paymentState === 'pending' ||
-    paymentState === 'failed' ||
-    paymentState === 'error';
+    !isPaid &&
+    (paymentState === 'pending' ||
+      paymentState === 'failed' ||
+      paymentState === 'error');
 
   const heading =
-    paymentState === 'paid'
+    isPaid
       ? 'Payment successful!'
       : paymentState === 'pending'
         ? 'Payment is processing'
@@ -105,7 +147,7 @@ export function CareerBlueprintPaymentStatusPage({
           : 'Payment not confirmed';
 
   const statusLabel =
-    paymentState === 'paid'
+    isPaid
       ? 'Paid'
       : paymentState === 'pending'
         ? 'Pending'
@@ -199,19 +241,20 @@ export function CareerBlueprintPaymentStatusPage({
               </div>
               <p className="cb-download-description">
                 {isPaid
-                  ? 'Your e-book is ready. Download your copy and keep it for your next career move.'
+                  ? 'Your payment is confirmed. Your download should start automatically. If it does not, use the button below.'
                   : paymentState === 'pending'
                     ? 'Your payment is still processing. The download will appear after Cashfree confirms it.'
                     : 'The e-book download becomes available after a successful, verified payment.'}
               </p>
               {isPaid && (
                 <a
+                  ref={downloadLinkRef}
                   className="cb-button cb-button-primary cb-full-width cb-download-button"
                   href={`/api/payments/career-blueprint/download?order_id=${encodeURIComponent(orderId)}`}
                   download={CAREER_BLUEPRINT_PDF_FILENAME}
                 >
                   <Download size={17} aria-hidden="true" />
-                  Open e-book PDF
+                  Download e-book PDF
                 </a>
               )}
             </section>

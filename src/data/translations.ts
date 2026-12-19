@@ -707,11 +707,15 @@ export const PRIVACY_TRANSLATIONS: Record<
         desc: "We use your information to create and verify your Cashfree order, deliver your purchased career guide, and resolve download issues or accidental duplicate charges. We never sell, rent, or trade your personal data. Necessary payment details are shared with Cashfree to process and verify your payment.",
       },
       {
-        title: "4. No Community Tracking or Update Newsletters",
+        title: "4. Microsoft Clarity & Analytics",
+        desc: "We use Microsoft Clarity to understand how visitors interact with our website and improve the experience. It may collect interaction and session activity—such as clicks, scrolling, and page navigation—along with device and browser details, using cookies or similar technologies. Microsoft provides this service and processes data under its applicable privacy terms. You can manage cookies through your browser settings.",
+      },
+      {
+        title: "5. No Community or Marketing Enrollment",
         desc: "A PDF purchase is a one-time digital product and does not automatically enroll you in a community, an update subscription, or a promotional mailing list.",
       },
       {
-        title: "5. Data Retention & Contact",
+        title: "6. Data Retention & Contact",
         desc: "We retain basic payment reference records only as needed for accounting, tax compliance, and verifying duplicate-charge refunds. To request access to or deletion of your purchase details, write directly to support@growthadda.in.",
       },
     ],

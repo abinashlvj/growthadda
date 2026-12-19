@@ -87,6 +87,7 @@ const GUIDES = [
 
 const CAREER_BLUEPRINT_AUDIO_SRC =
   "/assets/career-blueprint/career-blueprint-audio.m4a";
+const MICROSOFT_CLARITY_PROJECT_ID = "zuhxpw73pk";
 const AUDIO_PLAYBACK_ERROR = "Audio playback is not supported in this browser.";
 
 function formatAudioTime(seconds: number): string {
@@ -127,6 +128,23 @@ export function CareerBlueprintLandingPage() {
   const [checkoutAvailable, setCheckoutAvailable] = useState(false);
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
   const [availabilityError, setAvailabilityError] = useState("");
+
+  useEffect(() => {
+    const pagePath = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (
+      !import.meta.env.PROD ||
+      (pagePath !== "/" && pagePath !== "/careerblueprint") ||
+      document.getElementById("microsoft-clarity-loader")
+    ) {
+      return;
+    }
+
+    const clarityLoader = document.createElement("script");
+    clarityLoader.id = "microsoft-clarity-loader";
+    clarityLoader.textContent =
+      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${MICROSOFT_CLARITY_PROJECT_ID}");`;
+    document.head.appendChild(clarityLoader);
+  }, []);
 
   useEffect(() => {
     document.title = "The Career Blueprint — Growth Adda";
