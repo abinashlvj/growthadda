@@ -352,7 +352,7 @@ export function CareerBlueprintLandingPage() {
         >
           <div className="cb-product-image-wrap">
             <img
-              src="/assets/career-blueprint/career-blueprint-preview.webp"
+              src="/assets/career-blueprint/book-preview.jpg"
               alt="The Career Blueprint e-book cover"
               loading="lazy"
             />
