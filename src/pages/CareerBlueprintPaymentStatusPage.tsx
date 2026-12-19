@@ -206,7 +206,7 @@ export function CareerBlueprintPaymentStatusPage({
               </p>
               {isPaid && (
                 <a
-                  className="cb-button cb-button-primary cb-full-width"
+                  className="cb-button cb-button-primary cb-full-width cb-download-button"
                   href={`/api/payments/career-blueprint/download?order_id=${encodeURIComponent(orderId)}`}
                   download={CAREER_BLUEPRINT_PDF_FILENAME}
                 >

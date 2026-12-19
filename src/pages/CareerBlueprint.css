@@ -168,6 +168,10 @@
   width: 100%;
 }
 
+.cb-site a.cb-button-primary.cb-download-button {
+  color: var(--cb-on-primary);
+}
+
 .cb-hero {
   min-height: 610px;
   display: grid;
