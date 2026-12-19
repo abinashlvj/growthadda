@@ -148,7 +148,7 @@ test("order creation uses the server-side course price", async () => {
         "return_url" in orderMeta
         ? orderMeta.return_url
         : undefined,
-      "https://growthadda.in/payment-callback?order_id={order_id}",
+      "https://growthadda.in/alankarpdfbook/payment-callback?order_id={order_id}",
     );
     const customerDetails = createdOrder.customer_details;
     assert.equal(

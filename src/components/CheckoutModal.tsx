@@ -1,6 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { COURSE_PRICING } from "../config/pricing";
 import { LANDING_TRANSLATIONS } from "../data/translations";
+import {
+  initializeCashfreeClient,
+  type CashfreeClient,
+  type CashfreeMode,
+} from "../utils/cashfreeCheckout";
 import type { Lang } from "../types";
 
 interface CheckoutModalProps {
@@ -12,14 +17,11 @@ interface CheckoutModalProps {
 
 interface CreateOrderResponse {
   paymentSessionId: string;
-  mode: "sandbox" | "production";
+  mode: CashfreeMode;
 }
 
-type CashfreeFactory = NonNullable<Window["Cashfree"]>;
-type CashfreeClient = ReturnType<CashfreeFactory>;
-
 interface CashfreeCheckout {
-  mode: "sandbox" | "production";
+  mode: CashfreeMode;
   client: CashfreeClient;
 }
 
@@ -29,33 +31,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
-function isCashfreeMode(value: unknown): value is "sandbox" | "production" {
+function isCashfreeMode(value: unknown): value is CashfreeMode {
   return value === "sandbox" || value === "production";
-}
-
-let cashfreeSdkPromise: Promise<CashfreeFactory> | null = null;
-
-function loadCashfreeSdk(): Promise<CashfreeFactory> {
-  if (window.Cashfree) return Promise.resolve(window.Cashfree);
-  if (cashfreeSdkPromise) return cashfreeSdkPromise;
-
-  cashfreeSdkPromise = new Promise<CashfreeFactory>((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = "https://sdk.cashfree.com/js/v3/cashfree.js";
-    script.async = true;
-    script.onload = () => {
-      if (window.Cashfree) resolve(window.Cashfree);
-      else reject(new Error("Cashfree checkout SDK failed to initialize."));
-    };
-    script.onerror = () =>
-      reject(new Error("Cashfree checkout SDK could not be loaded."));
-    document.head.appendChild(script);
-  }).catch((error: unknown) => {
-    cashfreeSdkPromise = null;
-    throw error;
-  });
-
-  return cashfreeSdkPromise;
 }
 
 async function readJson(response: Response): Promise<unknown> {
@@ -85,8 +62,8 @@ async function initializeCashfreeCheckout(
     throw new CheckoutFlowError(fallbackMessage);
   }
 
-  const factory = await loadCashfreeSdk();
-  return { mode: payload.mode, client: factory({ mode: payload.mode }) };
+  const client = await initializeCashfreeClient(payload.mode);
+  return { mode: payload.mode, client };
 }
 
 function isCreateOrderResponse(value: unknown): value is CreateOrderResponse {

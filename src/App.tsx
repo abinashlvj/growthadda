@@ -4,6 +4,8 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { CommunityGuidelinesPage } from './pages/CommunityGuidelinesPage';
+import { CareerBlueprintLandingPage } from './pages/CareerBlueprintLandingPage';
+import { CareerBlueprintPaymentStatusPage } from './pages/CareerBlueprintPaymentStatusPage';
 import { ContactSupportPage } from './pages/ContactSupportPage';
 import { LandingPage } from './pages/LandingPage';
 import { LegalPolicyPage } from './pages/LegalPolicyPage';
@@ -13,6 +15,24 @@ import type { AppRoute, Lang, NavigateOptions } from './types';
 function normalizeRoute(pathname: string): AppRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   switch (clean) {
+    case '/':
+      return '/';
+    case '/alankarpdfbook':
+      return '/alankarpdfbook';
+    case '/alankarpdfbook/payment-callback':
+      return '/alankarpdfbook/payment-callback';
+    case '/alankarpdfbook/privacy-policy':
+      return '/alankarpdfbook/privacy-policy';
+    case '/alankarpdfbook/terms-of-service':
+      return '/alankarpdfbook/terms-of-service';
+    case '/alankarpdfbook/refund-policy':
+      return '/alankarpdfbook/refund-policy';
+    case '/alankarpdfbook/contact-support':
+      return '/alankarpdfbook/contact-support';
+    case '/careerblueprint':
+      return '/careerblueprint';
+    case '/careerblueprint/paymentstatus':
+      return '/careerblueprint/paymentstatus';
     case '/payment-callback':
       return '/payment-callback';
     case '/contact-support':
@@ -26,7 +46,9 @@ function normalizeRoute(pathname: string): AppRoute {
     case '/community-guidelines':
       return '/community-guidelines';
     default:
-      return '/';
+      return clean.startsWith('/alankarpdfbook/')
+        ? '/alankarpdfbook'
+        : '/';
   }
 }
 
@@ -55,8 +77,16 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    const isCareerBlueprintRoute =
+      route === '/' ||
+      route.startsWith('/careerblueprint') ||
+      route === '/privacy-policy' ||
+      route === '/terms-of-service' ||
+      route === '/refund-policy' ||
+      route === '/contact-support';
+    document.documentElement.lang =
+      isCareerBlueprintRoute ? 'en' : lang;
+  }, [lang, route]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -93,6 +123,57 @@ export default function App() {
   }, []);
 
   switch (route) {
+    case '/':
+    case '/careerblueprint':
+      return <CareerBlueprintLandingPage />;
+    case '/alankarpdfbook':
+      return (
+        <LandingPage
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onNavigate={navigate}
+        />
+      );
+    case '/alankarpdfbook/privacy-policy':
+      return (
+        <LegalPolicyPage
+          kind="privacy"
+          product="alankar"
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onNavigate={navigate}
+        />
+      );
+    case '/alankarpdfbook/terms-of-service':
+      return (
+        <LegalPolicyPage
+          kind="terms"
+          product="alankar"
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onNavigate={navigate}
+        />
+      );
+    case '/alankarpdfbook/refund-policy':
+      return (
+        <LegalPolicyPage
+          kind="refund"
+          product="alankar"
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onNavigate={navigate}
+        />
+      );
+    case '/alankarpdfbook/contact-support':
+      return (
+        <ContactSupportPage
+          product="alankar"
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          onNavigate={navigate}
+        />
+      );
+    case '/alankarpdfbook/payment-callback':
     case '/payment-callback':
       return (
         <PaymentCallbackPage
@@ -102,9 +183,12 @@ export default function App() {
           onNavigate={navigate}
         />
       );
+    case '/careerblueprint/paymentstatus':
+      return <CareerBlueprintPaymentStatusPage search={search} />;
     case '/contact-support':
       return (
         <ContactSupportPage
+          product="career"
           lang={lang}
           onChangeLang={handleChangeLang}
           onNavigate={navigate}
@@ -114,6 +198,7 @@ export default function App() {
       return (
         <LegalPolicyPage
           kind="privacy"
+          product="career"
           lang={lang}
           onChangeLang={handleChangeLang}
           onNavigate={navigate}
@@ -123,6 +208,7 @@ export default function App() {
       return (
         <LegalPolicyPage
           kind="terms"
+          product="career"
           lang={lang}
           onChangeLang={handleChangeLang}
           onNavigate={navigate}
@@ -132,6 +218,7 @@ export default function App() {
       return (
         <LegalPolicyPage
           kind="refund"
+          product="career"
           lang={lang}
           onChangeLang={handleChangeLang}
           onNavigate={navigate}
@@ -146,12 +233,6 @@ export default function App() {
         />
       );
     default:
-      return (
-        <LandingPage
-          lang={lang}
-          onChangeLang={handleChangeLang}
-          onNavigate={navigate}
-        />
-      );
+      return <CareerBlueprintLandingPage />;
   }
 }

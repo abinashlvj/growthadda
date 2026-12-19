@@ -624,20 +624,20 @@ export const SUPPORT_TRANSLATIONS: Record<
   }
 > = {
   en: {
-    pageTitle: "Contact Support — Growth Adda",
-    eyebrow: "Student Helpdesk",
-    pageHeading: "Contact Growth Adda Support",
+    pageTitle: "Career PDF Support — Growth Adda",
+    eyebrow: "Career Guide Helpdesk",
+    pageHeading: "Career Guide Support",
     pageDesc:
-      "Need help with your PDF download, payment receipt, or Harmonium/Piano fingering questions? Our team replies within 24 hours.",
+      "Need help with your career-guidance PDF, order, download, payment, or receipt? Our team replies within 24 hours.",
     hours: "Mon – Sat, 10:00 AM – 7:00 PM IST",
     formTitle: "Send a Support Request",
     nameLabel: "Full Name",
     namePlaceholder: "Your name",
     emailLabel: "Email Address",
     topicLabel: "Topic",
-    opt1: "PDF Workbook Download Issue",
+    opt1: "Career PDF Download Issue",
     opt2: "Payment Verification / Receipt",
-    opt3: "Harmonium or Piano Question",
+    opt3: "Career Guidance Content Question",
     opt4: "Duplicate Payment Issue",
     msgLabel: "Message",
     msgPlaceholder: "Describe how we can help...",
@@ -652,20 +652,20 @@ export const SUPPORT_TRANSLATIONS: Record<
       "Could not send your support request right now. Please try again.",
   },
   hi: {
-    pageTitle: "Contact Support — Growth Adda",
-    eyebrow: "Student Helpdesk",
-    pageHeading: "Growth Adda Support से संपर्क करें",
+    pageTitle: "Career PDF Support — Growth Adda",
+    eyebrow: "Career Guide Helpdesk",
+    pageHeading: "Career Guide Support",
     pageDesc:
-      "PDF download, payment receipt या Harmonium/Piano fingering में help चाहिए? हमें message करें। हमारी team 24 घंटे के अंदर reply करेगी।",
+      "Career guidance PDF, order, download, payment या receipt में help चाहिए? हमें message करें। हमारी team 24 घंटे के अंदर reply करेगी।",
     hours: "सोमवार–शनिवार, सुबह 10:00–शाम 7:00 IST",
     formTitle: "Support के लिए message भेजें",
     nameLabel: "आपका नाम",
     namePlaceholder: "अपना नाम लिखें",
     emailLabel: "Email address",
     topicLabel: "किस बारे में help चाहिए?",
-    opt1: "PDF Workbook download में समस्या",
+    opt1: "Career PDF download में समस्या",
     opt2: "Payment check या receipt",
-    opt3: "Harmonium या Piano से जुड़ा सवाल",
+    opt3: "Career guidance content से जुड़ा सवाल",
     opt4: "एक payment दो बार कटने की समस्या",
     msgLabel: "आपका message",
     msgPlaceholder: "बताएं, हम आपकी क्या help कर सकते हैं...",
@@ -696,19 +696,19 @@ export const PRIVACY_TRANSLATIONS: Record<
     sections: [
       {
         title: "1. Information We Collect",
-        desc: `When you purchase Growth Adda’s 4 Days • 35 Powerful Alankars PDF workbook (${formattedOfferPrice}), we process your name, email address, phone number, and Cashfree order/payment reference to create your order, verify payment, and deliver PDF download access.`,
+        desc: "When you order a Growth Adda career-guidance PDF, we process your name, email address, phone number, and Cashfree order/payment reference to create your order, verify payment, and provide access to the purchased guide.",
       },
       {
         title: "2. Payment Gateway & Security",
-        desc: `All ${formattedOfferPrice} payments are processed securely through an authorized, PCI-DSS compliant third-party payment gateway. Sensitive financial details—including credit/debit card numbers, CVV, UPI PINs, or net-banking credentials—are entered directly on the payment gateway’s encrypted interface and are never seen, collected, or stored on Growth Adda servers.`,
+        desc: "Payments shown at checkout are processed securely by Cashfree. Sensitive financial details—including card numbers, CVV, UPI PINs, or net-banking credentials—are entered directly on the payment gateway’s encrypted interface and are not collected or stored on Growth Adda servers.",
       },
       {
         title: "3. How We Use & Share Your Information",
-        desc: "We use your information strictly to create and verify your Cashfree order, enable digital delivery of your PDF workbook, and resolve download issues or accidental duplicate charges. We never sell, rent, or trade your personal data. Necessary payment details are shared with Cashfree to process and verify your payment.",
+        desc: "We use your information to create and verify your Cashfree order, deliver your purchased career guide, and resolve download issues or accidental duplicate charges. We never sell, rent, or trade your personal data. Necessary payment details are shared with Cashfree to process and verify your payment.",
       },
       {
         title: "4. No Community Tracking or Update Newsletters",
-        desc: "This is a one-time standalone PDF purchase—there is no community portal and no ongoing PDF update subscription. We do not enroll your email in promotional mailing lists or community directories.",
+        desc: "A PDF purchase is a one-time digital product and does not automatically enroll you in a community, an update subscription, or a promotional mailing list.",
       },
       {
         title: "5. Data Retention & Contact",
@@ -723,19 +723,19 @@ export const PRIVACY_TRANSLATIONS: Record<
     sections: [
       {
         title: "1. हम कौन-सी जानकारी लेते हैं",
-        desc: `जब आप Growth Adda की 4 दिन • 35 Powerful Alankars PDF Workbook (${formattedOfferPrice}) खरीदते हैं, तो आपका नाम, email, phone number और Cashfree order/payment reference इस्तेमाल होता है। इससे हम आपका order बनाते हैं, payment verify करते हैं और PDF download देते हैं।`,
+        desc: "Growth Adda की career-guidance PDF खरीदने पर आपका नाम, email, phone number और Cashfree order/payment reference इस्तेमाल होता है। इससे order बनाया जाता है, payment verify होता है और खरीदी गई guide का access दिया जाता है।",
       },
       {
         title: "2. Payment और सुरक्षा",
-        desc: `आपका ${formattedOfferPrice} payment, authorized और PCI-DSS compliant third-party payment gateway से सुरक्षित तरीके से process होता है। Card number, CVV, UPI PIN और net-banking details आप सीधे gateway के secure page पर दर्ज करते हैं। Growth Adda इन details को न देखता है, न save करता है।`,
+        desc: "Checkout पर दिखाया गया payment Cashfree के ज़रिए सुरक्षित तरीके से process होता है। Card number, CVV, UPI PIN और net-banking details आप सीधे payment gateway के secure page पर दर्ज करते हैं। Growth Adda इन details को collect या store नहीं करता।",
       },
       {
         title: "3. आपकी जानकारी का इस्तेमाल और sharing",
-        desc: "आपकी जानकारी का इस्तेमाल Cashfree order बनाने और verify करने, PDF देने और download या double-payment की समस्या सुलझाने के लिए होता है। हम आपका personal data कभी बेचते या किराए पर नहीं देते। Payment process और verify करने के लिए ज़रूरी details Cashfree के साथ share की जाती हैं।",
+        desc: "आपकी जानकारी का इस्तेमाल Cashfree order बनाने और verify करने, खरीदी गई career guide देने और download या double-payment की समस्या सुलझाने के लिए होता है। हम आपका personal data कभी बेचते या किराए पर नहीं देते। Payment process और verify करने के लिए ज़रूरी details Cashfree के साथ share की जाती हैं।",
       },
       {
         title: "4. कोई Community या newsletter subscription नहीं",
-        desc: "यह PDF की one-time purchase है। इसमें community portal या future PDF updates की subscription शामिल नहीं है। हम आपका email promotional या community mailing list में add नहीं करते।",
+        desc: "PDF की purchase एक one-time digital product है। इससे आप अपने-आप किसी community, updates subscription या promotional mailing list में add नहीं होते।",
       },
       {
         title: "5. Data कितने समय तक रखते हैं और संपर्क",
@@ -760,24 +760,24 @@ export const TERMS_TRANSLATIONS: Record<
     pageHeading: "Terms of Service",
     sections: [
       {
-        title: "1. Digital PDF Product Only (Not a Course)",
-        desc: `Your ${formattedOfferPrice} purchase provides a standalone digital PDF workbook ("4 Days • 35 Powerful Alankars"). This is a self-study PDF file only—it does not include video lessons, live classes, one-on-one coaching, community groups, or ongoing learner support.`,
+        title: "1. Career Guidance Digital Material",
+        desc: "Each purchase covers the career-guidance PDF described at checkout. It is intended for independent study and does not include video lessons, live classes, one-on-one coaching, community groups, or ongoing learner support unless the product page expressly says otherwise.",
       },
       {
         title: "2. Personal Learning License",
-        desc: "We grant you a non-exclusive, non-transferable license for personal, non-commercial use. You may download, save on your personal devices, and print a copy of the PDF workbook solely for your own Harmonium or Piano practice.",
+        desc: "We grant you a non-exclusive, non-transferable license to use the purchased PDF for personal, non-commercial learning. You may download, save on your personal devices, and print a copy for your own use.",
       },
       {
         title: "3. Intellectual Property & Restrictions",
-        desc: "All Alankar patterns, C# Harmonium and C Natural Piano fingering charts, diagrams, layouts, and written guides inside the PDF remain the intellectual property of Growth Adda. You may not share, upload publicly, forward, redistribute, or resell the PDF in whole or in part.",
+        desc: "The career guidance, written content, exercises, charts, diagrams, and layouts remain the intellectual property of Growth Adda. You may not share, upload publicly, forward, redistribute, or resell the PDF in whole or in part.",
       },
       {
         title: "4. One-Time Digital Delivery & No Updates",
-        desc: "Your purchase covers one-time instant digital download of the current edition of the PDF workbook upon payment verification through our authorized payment gateway. Future editions, revised versions, or separate publications are not included.",
+        desc: "Your purchase covers one-time digital delivery of the current PDF edition after payment verification through Cashfree. Future editions, revised versions, or separate publications are not included unless stated at checkout.",
       },
       {
         title: "5. Final Sale & Duplicate Payment Support",
-        desc: "Because the PDF workbook is delivered immediately as a downloadable digital file, all completed purchases are final and non-refundable. Only verified accidental duplicate charges are refunded automatically. For download or payment-receipt assistance, contact support@growthadda.in.",
+        desc: "Purchases are final once PDF download access has been provided, subject to the Refund & Cancellation Policy. Failed or duplicate charges can be reviewed for reversal or refund. For download or payment-receipt assistance, contact support@growthadda.in.",
       },
     ],
   },
@@ -787,24 +787,24 @@ export const TERMS_TRANSLATIONS: Record<
     pageHeading: "Terms of Service",
     sections: [
       {
-        title: "1. सिर्फ Digital PDF Workbook (video course नहीं)",
-        desc: `आपकी ${formattedOfferPrice} की purchase में "4 दिन • 35 Powerful Alankars" की Digital PDF Workbook मिलती है। यह self-study PDF है। इसमें video lessons, live classes, personal coaching, community groups या ongoing support शामिल नहीं हैं।`,
+        title: "1. Career Guidance Digital सामग्री",
+        desc: "हर purchase में checkout पर बताई गई career-guidance PDF मिलती है। यह self-study के लिए है; product page पर अलग से न बताया हो तो इसमें video lessons, live classes, personal coaching, community groups या ongoing support शामिल नहीं हैं।",
       },
       {
         title: "2. Personal use",
-        desc: "आप PDF को अपनी personal, non-commercial practice के लिए download, अपने device पर save और print कर सकते हैं। इस permission को किसी और को transfer नहीं किया जा सकता।",
+        desc: "आप खरीदी गई PDF को personal, non-commercial learning के लिए download, अपने device पर save और print कर सकते हैं। इस permission को किसी और को transfer नहीं किया जा सकता।",
       },
       {
         title: "3. Content का मालिकाना हक और नियम",
-        desc: "PDF के Alankar patterns, C# Harmonium और C Natural Piano fingering charts, illustrations और guides Growth Adda की property हैं। आप PDF को share, public upload, forward, distribute या resell नहीं कर सकते।",
+        desc: "Career guidance, written content, exercises, charts, diagrams और layouts Growth Adda की property हैं। आप PDF को share, public upload, forward, distribute या resell नहीं कर सकते।",
       },
       {
         title: "4. PDF की one-time delivery; future updates शामिल नहीं",
-        desc: "Authorized payment gateway से payment confirm होने के बाद आप मौजूदा PDF Workbook तुरंत download कर सकते हैं। Future editions, revised versions या अलग products इस purchase में शामिल नहीं हैं।",
+        desc: "Cashfree से payment verify होने के बाद checkout पर बताई गई PDF का मौजूदा edition download के लिए मिलता है। Future editions, revised versions या अलग products शामिल नहीं हैं, जब तक checkout पर अलग से न बताया गया हो।",
       },
       {
         title: "5. Final sale और double-payment में मदद",
-        desc: "PDF तुरंत download के लिए मिलती है, इसलिए purchase पूरी होने के बाद refund नहीं दिया जाता। एक ही order का double payment गलती से होने और verify होने पर refund किया जाता है। Download या payment receipt की मदद के लिए support@growthadda.in पर email करें।",
+        desc: "PDF download access मिलने के बाद purchase final होती है; इसके लिए Refund & Cancellation Policy लागू होती है। Failed या double payment की जांच करके reversal/refund किया जा सकता है। Download या payment receipt की मदद के लिए support@growthadda.in पर email करें।",
       },
     ],
   },
@@ -820,8 +820,6 @@ export const REFUND_TRANSLATIONS: Record<
     contactSection: {
       title: string;
       pre: string;
-      code: string;
-      mid: string;
       linkLabel: string;
       post: string;
     };
@@ -833,29 +831,47 @@ export const REFUND_TRANSLATIONS: Record<
     pageHeading: "Refund & Cancellation Policy",
     sections: [
       {
-        title: "1. Cancellation Policy",
-        desc: "Because “4 Days • 35 Powerful Alankars” is an instant-download digital PDF product, orders cannot be cancelled once payment is authorized and confirmed. This is a one-time purchase with no recurring subscription or auto-renewal.",
+        title: "1. Digital purchase and cancellation",
+        desc: "This is a one-time digital purchase delivered electronically after payment is confirmed. There is no recurring subscription or automatic renewal. A completed order cannot be cancelled after access has been provided, except where this policy or applicable law provides otherwise.",
       },
       {
-        title: "2. Non-Refundable Digital PDF Delivery",
-        desc: `All completed ${formattedOfferPrice} purchases are final and non-refundable once PDF download access has been provided. Refunds are not granted for change of mind, accidental ordering after download, or incompatibility with unsupported third-party software.`,
+        title: "2. Action-based refund guarantee",
+        desc: "You may request a 100% refund of the amount you paid if you complete the requirements in this policy and submit your claim from Day 14 through Day 45 after purchase. Day 1 is the date your payment is confirmed. The guarantee rewards documented effort; it does not depend on, or promise, a job, interview, promotion, salary increase, or other career result.",
       },
       {
-        title: "3. Failed Transactions & Duplicate Charges",
-        desc: `If your account is debited during a failed or timed-out transaction, or if you are charged twice for the same order, the unconfirmed or duplicate ${formattedOfferPrice} amount is automatically reversed/refunded to your original payment method within 5–7 business days (subject to issuing bank timelines).`,
+        title: "3. Minimum action standard",
+        desc: "To qualify, you must read the introduction and at least five sections relevant to your goal, complete the exercises or action plans for those sections, and take at least ten dated, real-world actions based on the guide within the first 45 days after purchase. Actions may include targeted job applications or networking, improving and using your resume or professional profile, completing a skill-building project, or preparing for and attending interviews. Keep genuine records of your work.",
       },
       {
-        title: "4. Payment Success Without PDF Access",
-        desc: "If your payment is marked successful by the payment gateway and debited from your account, but you could not download the PDF due to a technical interruption, email support@growthadda.in within 48 hours with your payment proof so we can verify and restore your PDF download.",
+        title: "4. What to include with your claim",
+        desc: "Send your order ID, the email used at checkout, your name, and a short summary of what you worked on and why you remain dissatisfied. Include dated evidence of the actions you completed, such as redacted screenshots, application records, project links, or learning notes. You may hide personal or third-party details. Never send passwords, one-time passcodes, card details, or UPI PINs.",
+      },
+      {
+        title: "5. How claims are reviewed",
+        desc: "Email your claim from Day 14 through Day 45 with the subject “Refund request” and include the information listed above. We aim to acknowledge a claim within three business days. If clarification or further evidence is requested, reply within seven days; otherwise, we will review the information already provided. We aim to provide a decision within ten business days after receiving the complete information needed to review your claim.",
+      },
+      {
+        title: "6. Refund amount and timing",
+        desc: "An approved refund is for the amount actually paid, including applicable taxes and after any discount, and is sent in Indian Rupees to the original payment method. We aim to process it within seven to ten business days after approval. Your bank or payment provider may take additional time to show the credit.",
+      },
+      {
+        title: "7. When the guarantee does not apply",
+        desc: "A claim may be declined if it is outside the claim period, the minimum action standard is not met, required evidence is missing, or the evidence is false or not your own. The guarantee does not cover a change of mind without completing the required work, sharing or reselling the digital material, or repeated abusive claims. Failed transactions and duplicate charges should be reported to support for separate review.",
+      },
+      {
+        title: "8. After a refund",
+        desc: "Once a refund is issued, your permission to use the digital material ends. Delete saved copies and stop using the material. We use claim evidence only to assess the request, prevent fraud, and meet legal obligations; we do not publish it without your consent.",
+      },
+      {
+        title: "9. Download problems and your legal rights",
+        desc: "If payment is confirmed but a technical problem prevents access to your download, contact us within 48 hours so we can verify the order and help restore access. If we cannot resolve a confirmed delivery failure, we will provide an appropriate remedy as required by applicable law. This policy does not limit rights that cannot be waived under Indian law. The material is educational and does not guarantee a particular career outcome.",
       },
     ],
     contactSection: {
-      title: "5. Reporting a Payment or Download Issue",
-      pre: "Share your Payment / Transaction ID (e.g., ",
-      code: "GA-PAY-...",
-      mid: ") and checkout email at support@growthadda.in or check details on our ",
+      title: "10. Contact us",
+      pre: "For a refund claim or payment/download issue, email support@growthadda.in or visit our ",
       linkLabel: "Contact Support",
-      post: " page. Verified refunds are always credited strictly to the original payment method.",
+      post: " page. Include your order ID and checkout email; do not send passwords, one-time passcodes, or payment credentials.",
     },
   },
   hi: {
@@ -865,15 +881,15 @@ export const REFUND_TRANSLATIONS: Record<
     sections: [
       {
         title: "1. Order cancel करना",
-        desc: '"4 दिन • 35 Powerful Alankars" तुरंत download होने वाली Digital PDF है। Payment confirm होने के बाद order cancel नहीं किया जा सकता। यह one-time purchase है; कोई subscription या auto-renewal नहीं है।',
+        desc: "Career-guidance PDF की खरीद one-time होती है। Payment authorize और confirm होने के बाद order cancel नहीं किया जा सकता। कोई recurring subscription या auto-renewal नहीं है।",
       },
       {
         title: "2. PDF मिलने के बाद refund नहीं",
-        desc: `PDF download के लिए उपलब्ध होने के बाद ${formattedOfferPrice} की purchase final होती है और refund नहीं दिया जाता। Download के बाद मन बदलने या PDF इस्तेमाल न करने पर refund नहीं मिलेगा।`,
+        desc: "PDF download access मिलने के बाद purchase final होती है और refund नहीं दिया जाता। Download के बाद मन बदलने या PDF इस्तेमाल न करने पर refund नहीं मिलेगा, सिवाय उन मामलों के जहां लागू कानून refund मांगता है।",
       },
       {
         title: "3. Failed transaction या double payment",
-        desc: `अगर failed/timeout transaction के बाद पैसे कट जाएं, या एक order के लिए ${formattedOfferPrice} दो बार charge हो, तो extra या unconfirmed amount 5–7 working days में आपके original payment method पर वापस किया जाएगा। Bank के processing time के कारण थोड़ा समय अलग हो सकता है।`,
+        desc: "Failed या timeout transaction के बाद पैसे कटने पर reversal payment provider और bank के ज़रिए होता है। एक order के लिए दो बार charge होने पर verification और refund के लिए support से संपर्क करें। Reversal में आमतौर पर 5–7 working days लगते हैं; bank के कारण समय अलग हो सकता है।",
       },
       {
         title: "4. Payment successful है, लेकिन PDF नहीं मिली",
@@ -882,9 +898,7 @@ export const REFUND_TRANSLATIONS: Record<
     ],
     contactSection: {
       title: "5. Payment या download की समस्या report करें",
-      pre: "अपनी Payment / Transaction ID (जैसे ",
-      code: "GA-PAY-...",
-      mid: ") और checkout email के साथ support@growthadda.in पर email करें, या हमारा ",
+      pre: "अपनी Payment / Transaction ID और checkout email के साथ support@growthadda.in पर email करें, या हमारा ",
       linkLabel: "Contact Support",
       post: " page देखें। Approved refund हमेशा original payment method पर ही भेजा जाएगा।",
     },

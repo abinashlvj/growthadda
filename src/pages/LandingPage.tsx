@@ -57,6 +57,7 @@ export function LandingPage({
   onNavigate,
 }: LandingPageProps) {
   const t = LANDING_TRANSLATIONS[lang];
+  const pageDescription = `${t.heroTitle}. ${t.heroSubtitleBold}${t.heroSubtitleRest}`;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
@@ -77,7 +78,16 @@ export function LandingPage({
 
   useEffect(() => {
     document.title = t.pageTitle;
-  }, [t.pageTitle]);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", pageDescription);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", t.pageTitle);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", pageDescription);
+  }, [pageDescription, t.pageTitle]);
 
   useEffect(() => {
     checkoutOpenRef.current = checkoutOpen;
@@ -812,7 +822,12 @@ export function LandingPage({
         </section>
       </main>
 
-      <Footer lang={lang} onNavigate={onNavigate} onCheckout={openCheckout} />
+      <Footer
+        lang={lang}
+        onNavigate={onNavigate}
+        onCheckout={openCheckout}
+        homeRoute="/alankarpdfbook"
+      />
 
       <CheckoutModal
         open={checkoutOpen}

@@ -159,6 +159,7 @@ export function PaymentCallbackPage({
         onChangeLang={onChangeLang}
         onNavigate={onNavigate}
         showBuyCta={false}
+        homeRoute="/alankarpdfbook"
       />
 
       <main className="flex-1 py-2xl px-md md:px-lg">
@@ -342,10 +343,10 @@ export function PaymentCallbackPage({
 
                 <div className="pt-xs">
                   <a
-                    href="/#benefits"
+                    href="/alankarpdfbook#benefits"
                     onClick={(event) => {
                       event.preventDefault();
-                      onNavigate("/", { hash: "benefits" });
+                      onNavigate("/alankarpdfbook", { hash: "benefits" });
                     }}
                     className="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                   >

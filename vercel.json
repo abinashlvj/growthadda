@@ -1,7 +1,10 @@
 {
   "functions": {
     "api/**/*.ts": {
-      "includeFiles": "private/course-workbook.pdf"
+      "includeFiles": [
+        "private/course-workbook.pdf",
+        "private/The-Career-Blueprint.pdf"
+      ]
     }
   },
   "rewrites": [

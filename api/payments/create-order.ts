@@ -90,7 +90,7 @@ export default async function handler(
       name,
       email,
       phone: normalizedPhone,
-      returnUrl: `${getPublicSiteUrl()}/payment-callback?order_id={order_id}`,
+      returnUrl: `${getPublicSiteUrl()}/alankarpdfbook/payment-callback?order_id={order_id}`,
       idempotencyKey,
       oneTimeOffer,
     });

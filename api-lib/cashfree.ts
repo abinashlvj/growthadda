@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import {
   SUPPORTED_COURSE_PRICES,
 } from "../src/config/pricing.js";
+import { CAREER_BLUEPRINT_PRICE } from "../src/config/careerBlueprint.js";
 
 export type CashfreeMode = "sandbox" | "production";
 
@@ -47,6 +48,13 @@ export function readCashfreeMode(): CashfreeMode {
   if (configuredMode === "production") return "production";
   throw new PaymentConfigurationError(
     "CASHFREE_ENV must be either sandbox or production.",
+  );
+}
+
+export function hasCashfreeCredentials(): boolean {
+  return Boolean(
+    process.env.CASHFREE_APP_ID?.trim() &&
+      process.env.CASHFREE_SECRET_KEY?.trim(),
   );
 }
 
@@ -201,6 +209,56 @@ export async function createCashfreeOrder(
   return { order, mode };
 }
 
+export async function createCareerBlueprintCashfreeOrder(
+  input: {
+    name: string;
+    email: string;
+    phone: string;
+    returnUrl: string;
+    idempotencyKey: string;
+  },
+): Promise<{ order: CashfreeOrder; mode: CashfreeMode }> {
+  const mode = readCashfreeMode();
+  const orderId = `cb_${randomUUID().replaceAll("-", "")}`;
+  const order = parseCashfreeOrder(
+    await cashfreeRequest("/orders", {
+      method: "POST",
+      headers: { "x-idempotency-key": input.idempotencyKey },
+      body: JSON.stringify({
+        order_id: orderId,
+        order_amount: CAREER_BLUEPRINT_PRICE,
+        order_currency: "INR",
+        customer_details: {
+          customer_id: `cb_${randomUUID()}`,
+          customer_name: input.name,
+          customer_email: input.email,
+          customer_phone: input.phone,
+        },
+        order_meta: {
+          return_url: input.returnUrl,
+        },
+        order_note: "Growth Adda Career Blueprint e-book",
+      }),
+    }),
+  );
+
+  if (
+    order.order_id !== orderId ||
+    order.order_amount !== CAREER_BLUEPRINT_PRICE ||
+    order.order_currency !== "INR"
+  ) {
+    throw new Error(
+      "Cashfree order details did not match the Career Blueprint checkout.",
+    );
+  }
+
+  if (!order.payment_session_id) {
+    throw new Error("Cashfree did not return a payment session.");
+  }
+
+  return { order, mode };
+}
+
 export async function fetchCashfreeOrder(orderId: string): Promise<CashfreeOrder> {
   const order = parseCashfreeOrder(
     await cashfreeRequest(`/orders/${encodeURIComponent(orderId)}`),
@@ -216,6 +274,34 @@ export async function fetchCashfreeOrder(orderId: string): Promise<CashfreeOrder
   return order;
 }
 
+export async function fetchCareerBlueprintCashfreeOrder(
+  orderId: string,
+): Promise<CashfreeOrder> {
+  if (!isCareerBlueprintOrderId(orderId)) {
+    throw new Error("Invalid Career Blueprint order ID.");
+  }
+
+  const order = parseCashfreeOrder(
+    await cashfreeRequest(`/orders/${encodeURIComponent(orderId)}`),
+  );
+
+  if (
+    order.order_id !== orderId ||
+    order.order_amount !== CAREER_BLUEPRINT_PRICE ||
+    order.order_currency !== "INR"
+  ) {
+    throw new Error(
+      "Cashfree order details did not match the Career Blueprint price.",
+    );
+  }
+
+  return order;
+}
+
 export function isCashfreeOrderId(value: string): boolean {
   return /^ga_[a-f0-9]{32}$/.test(value);
+}
+
+export function isCareerBlueprintOrderId(value: string): boolean {
+  return /^cb_[a-f0-9]{32}$/.test(value);
 }

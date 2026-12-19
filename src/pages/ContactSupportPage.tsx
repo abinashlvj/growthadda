@@ -1,19 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Footer } from '../components/Footer';
 import { SubpageHeader } from '../components/SubpageHeader';
+import { CareerBlueprintLegalLayout } from '../components/CareerBlueprintLegalLayout';
 import { SUPPORT_TRANSLATIONS } from '../data/translations';
-import type { Lang, NavigateFn } from '../types';
+import { ALANKAR_SUPPORT_TRANSLATIONS } from '../data/alankarPageTranslations';
+import type { AppRoute, Lang, NavigateFn, ProductSite } from '../types';
 
 const SHOW_SUPPORT_FORM = false;
 
 interface ContactSupportPageProps {
+  product: ProductSite;
   lang: Lang;
   onChangeLang: (lang: Lang) => void;
   onNavigate: NavigateFn;
 }
 
-function SupportRequestForm({ lang }: { lang: Lang }) {
-  const t = SUPPORT_TRANSLATIONS[lang];
+function SupportRequestForm({
+  lang,
+  product,
+}: {
+  lang: Lang;
+  product: ProductSite;
+}) {
+  const t =
+    product === 'alankar'
+      ? ALANKAR_SUPPORT_TRANSLATIONS[lang]
+      : SUPPORT_TRANSLATIONS[lang];
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [topic, setTopic] = useState('opt1');
@@ -101,19 +113,62 @@ function SupportRequestForm({ lang }: { lang: Lang }) {
 }
 
 export function ContactSupportPage({
+  product,
   lang,
   onChangeLang,
   onNavigate,
 }: ContactSupportPageProps) {
-  const t = SUPPORT_TRANSLATIONS[lang];
+  const pageLang = product === 'career' ? 'en' : lang;
+  const t =
+    product === 'alankar'
+      ? ALANKAR_SUPPORT_TRANSLATIONS[pageLang]
+      : SUPPORT_TRANSLATIONS[pageLang];
+  const homeRoute: AppRoute =
+    product === 'alankar' ? '/alankarpdfbook' : '/';
+  const supportRoute: AppRoute =
+    product === 'alankar'
+      ? '/alankarpdfbook/contact-support'
+      : '/contact-support';
 
   useEffect(() => {
     document.title = t.pageTitle;
   }, [t.pageTitle]);
 
+  if (product === 'career') {
+    return (
+      <CareerBlueprintLegalLayout title={t.pageHeading} eyebrow={t.eyebrow}>
+        <p className="cb-legal-intro">{t.pageDesc}</p>
+        <section className="cb-legal-contact-panel">
+          <div className="cb-legal-contact-copy">
+            <span className="cb-legal-contact-icon" aria-hidden="true">
+              mail
+            </span>
+            <div>
+              <h2>Email support</h2>
+              <p>Our team can help with orders, downloads, and payment receipts.</p>
+            </div>
+          </div>
+          <a className="cb-button cb-button-secondary" href="mailto:support@growthadda.in">
+            support@growthadda.in
+          </a>
+        </section>
+        <section className="cb-legal-section">
+          <h2>Support hours</h2>
+          <p>{t.hours}</p>
+        </section>
+      </CareerBlueprintLegalLayout>
+    );
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
-      <SubpageHeader lang={lang} onChangeLang={onChangeLang} onNavigate={onNavigate} />
+      <SubpageHeader
+        lang={lang}
+        onChangeLang={onChangeLang}
+        onNavigate={onNavigate}
+        showBuyCta={false}
+        homeRoute={homeRoute}
+      />
 
       <main className="flex-1 py-2xl px-md md:px-lg">
         <div
@@ -158,11 +213,19 @@ export function ContactSupportPage({
             </div>
           </div>
 
-          {SHOW_SUPPORT_FORM && <SupportRequestForm lang={lang} />}
+          {SHOW_SUPPORT_FORM && (
+            <SupportRequestForm lang={pageLang} product={product} />
+          )}
         </div>
       </main>
 
-      <Footer lang={lang} activeRoute="/contact-support" onNavigate={onNavigate} />
+      <Footer
+        lang={lang}
+        activeRoute={supportRoute}
+        onNavigate={onNavigate}
+        legalLinksOnly
+        homeRoute={homeRoute}
+      />
     </div>
   );
 }
