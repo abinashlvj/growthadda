@@ -135,7 +135,7 @@ test('Career Blueprint PDF readiness rejects the placeholder marker', () => {
   assert.equal(isCareerBlueprintPdfReady(Buffer.from('not a PDF')), false);
 });
 
-test('Career Blueprint Cashfree order uses the server-side ₹9 price', async () => {
+test('Career Blueprint Cashfree order uses the server-side ₹299 price', async () => {
   createdOrder = null;
   const { order, mode } = await createCareerBlueprintCashfreeOrder({
     name: 'Test Learner',
@@ -149,7 +149,7 @@ test('Career Blueprint Cashfree order uses the server-side ₹9 price', async ()
   assert.equal(mode, 'sandbox');
   const submittedOrder = getCreatedOrder();
   assert.ok(submittedOrder);
-  assert.equal(CAREER_BLUEPRINT_PRICE, 9);
+  assert.equal(CAREER_BLUEPRINT_PRICE, 299);
   assert.equal(submittedOrder.order_amount, CAREER_BLUEPRINT_PRICE);
   assert.equal(submittedOrder.order_currency, 'INR');
   assert.match(order.order_id, /^cb_[a-f0-9]{32}$/);
