@@ -141,8 +141,7 @@ export function CareerBlueprintLandingPage() {
 
     const clarityLoader = document.createElement("script");
     clarityLoader.id = "microsoft-clarity-loader";
-    clarityLoader.textContent =
-      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${MICROSOFT_CLARITY_PROJECT_ID}");`;
+    clarityLoader.textContent = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","${MICROSOFT_CLARITY_PROJECT_ID}");`;
     document.head.appendChild(clarityLoader);
   }, []);
 
@@ -224,7 +223,7 @@ export function CareerBlueprintLandingPage() {
             className="cb-button cb-button-primary cb-header-cta"
             onClick={() => setCheckoutOpen(true)}
           >
-            Buy e-book · {CAREER_BLUEPRINT_PRICE_LABEL}
+            Buy now
             <ArrowRight size={17} aria-hidden="true" />
           </button>
         </div>
@@ -252,7 +251,7 @@ export function CareerBlueprintLandingPage() {
                 className="cb-button cb-button-primary cb-button-large"
                 onClick={() => setCheckoutOpen(true)}
               >
-                Buy the e-book · {CAREER_BLUEPRINT_PRICE_LABEL}
+                The Career Blueprint {CAREER_BLUEPRINT_PRICE_LABEL}
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
               <a
@@ -463,7 +462,7 @@ export function CareerBlueprintLandingPage() {
                 className="cb-button cb-button-primary cb-full-width"
                 onClick={() => setCheckoutOpen(true)}
               >
-                Buy the e-book now
+                Buy The Career Blueprint now
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
               <p className="cb-one-time-note">One payment. Keep it for life.</p>
@@ -517,7 +516,7 @@ export function CareerBlueprintLandingPage() {
             className="cb-button cb-button-primary cb-button-large"
             onClick={() => setCheckoutOpen(true)}
           >
-            Get the e-book · {CAREER_BLUEPRINT_PRICE_LABEL}
+            Get The Career Blueprint · {CAREER_BLUEPRINT_PRICE_LABEL}
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         </section>
@@ -550,14 +549,14 @@ export function CareerBlueprintLandingPage() {
       <div className="cb-mobile-buy-bar">
         <span>
           <strong>{CAREER_BLUEPRINT_PRICE_LABEL}</strong>
-          <small>One-time · Instant PDF</small>
+          <small>The Career Blueprint</small>
         </span>
         <button
           type="button"
           className="cb-button cb-button-primary"
           onClick={() => setCheckoutOpen(true)}
         >
-          Buy e-book <ArrowRight size={16} aria-hidden="true" />
+          Buy now <ArrowRight size={16} aria-hidden="true" />
         </button>
       </div>
 
@@ -617,7 +616,8 @@ function CareerBlueprintAudioOverview() {
 
   const cyclePlaybackSpeed = () => {
     const speeds = [1, 1.25, 1.5];
-    const nextSpeed = speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
+    const nextSpeed =
+      speeds[(speeds.indexOf(playbackSpeed) + 1) % speeds.length];
     setPlaybackSpeed(nextSpeed);
     if (audioRef.current) audioRef.current.playbackRate = nextSpeed;
   };
@@ -640,7 +640,9 @@ function CareerBlueprintAudioOverview() {
         preload="metadata"
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
         onDurationChange={(event) => setDuration(event.currentTarget.duration)}
-        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        onTimeUpdate={(event) =>
+          setCurrentTime(event.currentTarget.currentTime)
+        }
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
