@@ -10,7 +10,10 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { CAREER_BLUEPRINT_PRICE_LABEL } from "../config/careerBlueprint";
+import {
+  CAREER_BLUEPRINT_OFFER_PRICE_LABEL,
+  CAREER_BLUEPRINT_PRICE_LABEL,
+} from "../config/careerBlueprint";
 import {
   initializeCashfreeClient,
   type CashfreeMode,
@@ -199,6 +202,14 @@ export function CareerBlueprintLandingPage() {
 
   return (
     <div className="cb-site">
+      <div className="cb-launch-offer">
+        <div className="cb-container cb-launch-offer-inner">
+          <span className="cb-launch-offer-badge">
+            Special New Year Offer <del>{CAREER_BLUEPRINT_PRICE_LABEL}</del>{" "}
+            <span>{CAREER_BLUEPRINT_OFFER_PRICE_LABEL}</span>
+          </span>
+        </div>
+      </div>
       <header className="cb-header">
         <div className="cb-container cb-header-inner">
           <a className="cb-brand" href="/" aria-label="Growth Adda home">
@@ -251,7 +262,7 @@ export function CareerBlueprintLandingPage() {
                 className="cb-button cb-button-primary cb-button-large"
                 onClick={() => setCheckoutOpen(true)}
               >
-                The Career Blueprint {CAREER_BLUEPRINT_PRICE_LABEL}
+                The Career Blueprint {CAREER_BLUEPRINT_OFFER_PRICE_LABEL}
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
               <a
@@ -338,7 +349,7 @@ export function CareerBlueprintLandingPage() {
             <small>high-demand roles &amp; roadmaps</small>
           </div>
           <div className="cb-metric">
-            <strong>{CAREER_BLUEPRINT_PRICE_LABEL}</strong>
+            <strong>{CAREER_BLUEPRINT_OFFER_PRICE_LABEL}</strong>
             <small>one-time, lifetime access</small>
           </div>
         </section>
@@ -389,7 +400,7 @@ export function CareerBlueprintLandingPage() {
                 className="cb-button cb-button-primary"
                 onClick={() => setCheckoutOpen(true)}
               >
-                Get your copy · {CAREER_BLUEPRINT_PRICE_LABEL}
+                Get your copy · {CAREER_BLUEPRINT_OFFER_PRICE_LABEL}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
               <span>One-time payment · Instant access</span>
@@ -454,7 +465,9 @@ export function CareerBlueprintLandingPage() {
                 </div>
                 <div>
                   <dt>One-time price</dt>
-                  <dd className="cb-price">{CAREER_BLUEPRINT_PRICE_LABEL}</dd>
+                  <dd className="cb-price">
+                    {CAREER_BLUEPRINT_OFFER_PRICE_LABEL}
+                  </dd>
                 </div>
               </dl>
               <button
@@ -516,7 +529,7 @@ export function CareerBlueprintLandingPage() {
             className="cb-button cb-button-primary cb-button-large"
             onClick={() => setCheckoutOpen(true)}
           >
-            Get The Career Blueprint · {CAREER_BLUEPRINT_PRICE_LABEL}
+            Get The Career Blueprint · {CAREER_BLUEPRINT_OFFER_PRICE_LABEL}
             <ArrowRight size={18} aria-hidden="true" />
           </button>
         </section>
@@ -548,7 +561,7 @@ export function CareerBlueprintLandingPage() {
 
       <div className="cb-mobile-buy-bar">
         <span>
-          <strong>{CAREER_BLUEPRINT_PRICE_LABEL}</strong>
+          <strong>{CAREER_BLUEPRINT_OFFER_PRICE_LABEL}</strong>
           <small>The Career Blueprint</small>
         </span>
         <button
@@ -838,7 +851,7 @@ function CareerBlueprintCheckoutDialog({
         </div>
         <h2 id="cb-dialog-title">The Career Blueprint</h2>
         <p className="cb-dialog-price">
-          {CAREER_BLUEPRINT_PRICE_LABEL} <span>· one-time</span>
+          {CAREER_BLUEPRINT_OFFER_PRICE_LABEL} <span>· one-time</span>
         </p>
 
         <form className="cb-checkout-form" onSubmit={handleSubmit}>
@@ -909,7 +922,7 @@ function CareerBlueprintCheckoutDialog({
               : !availabilityChecked
                 ? "Checking availability…"
                 : checkoutAvailable
-                  ? `Pay ${CAREER_BLUEPRINT_PRICE_LABEL} securely`
+                  ? `Pay ${CAREER_BLUEPRINT_OFFER_PRICE_LABEL} securely`
                   : "Checkout unavailable"}
             {!submitting && availabilityChecked && checkoutAvailable && (
               <ArrowRight size={17} aria-hidden="true" />

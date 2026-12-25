@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import {
   CAREER_BLUEPRINT_PDF_FILENAME,
-  CAREER_BLUEPRINT_PRICE,
+  CAREER_BLUEPRINT_OFFER_PRICE,
 } from '../config/careerBlueprint';
 import './CareerBlueprint.css';
 
@@ -126,7 +126,7 @@ export function CareerBlueprintPaymentStatusPage({
 
   const formattedAmount =
     orderAmount === null
-      ? `₹${CAREER_BLUEPRINT_PRICE.toLocaleString('en-IN')}.00`
+      ? `₹${CAREER_BLUEPRINT_OFFER_PRICE.toLocaleString('en-IN')}.00`
       : `₹${orderAmount.toLocaleString('en-IN', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,

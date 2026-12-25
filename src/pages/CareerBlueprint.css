@@ -13,7 +13,7 @@
   min-height: 100vh;
   background: var(--cb-surface);
   color: var(--cb-text);
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -52,6 +52,54 @@
 .cb-container {
   width: min(1200px, calc(100% - 48px));
   margin-inline: auto;
+}
+
+.cb-launch-offer {
+  border-bottom: 1px solid var(--cb-outline);
+  background: var(--cb-low);
+}
+
+.cb-launch-offer-inner {
+  min-height: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-block: 8px;
+  text-align: center;
+}
+
+.cb-launch-offer-badge {
+  flex: 0 0 auto;
+  animation: cb-launch-offer-zoom 1.6s ease-in-out infinite;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #f71100;
+  color: #f8f8f8;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cb-launch-offer-inner p {
+  margin: 0;
+  color: var(--cb-text);
+  font-size: 13px;
+}
+
+.cb-launch-offer-inner strong {
+  color: var(--cb-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cb-launch-offer-cta {
+  min-height: 36px;
+  padding: 8px 15px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .cb-header {
@@ -234,7 +282,7 @@
 
 .cb-hero h1 em {
   color: var(--cb-primary);
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-size: 1.08em;
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -333,7 +381,9 @@
   border-radius: 15px;
   background: #140824;
   padding: 26px 24px;
-  box-shadow: 22px 24px 70px #0009, inset 0 0 0 5px #ffffff04;
+  box-shadow:
+    22px 24px 70px #0009,
+    inset 0 0 0 5px #ffffff04;
 }
 
 .cb-cover-photo,
@@ -367,7 +417,9 @@
   color: var(--cb-on-primary);
   font-size: 11px;
   font-weight: 650;
-  transition: opacity 150ms ease-out, transform 150ms ease-out;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
 }
 
 .cb-cover-listen:hover {
@@ -405,7 +457,7 @@
 .cb-cover-title i {
   margin-top: 3px;
   color: #fff;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-size: 17px;
   text-shadow: 0 2px 8px #000;
 }
@@ -548,7 +600,9 @@
   background: var(--cb-primary);
   color: var(--cb-on-primary);
   cursor: pointer;
-  transition: transform 150ms ease-out, opacity 150ms ease-out;
+  transition:
+    transform 150ms ease-out,
+    opacity 150ms ease-out;
 }
 
 .cb-audio-play:hover {
@@ -748,7 +802,7 @@
 
 .cb-product-copy h2 em {
   color: var(--cb-primary);
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: "Instrument Serif", Georgia, serif;
   font-size: 1.06em;
   font-weight: 400;
 }
@@ -830,7 +884,7 @@
   background: var(--cb-low);
   padding: 8px 13px;
   color: var(--cb-muted);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 10px;
 }
 
@@ -868,7 +922,9 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 18px;
-  transition: border-color 150ms ease-out, transform 150ms ease-out;
+  transition:
+    border-color 150ms ease-out,
+    transform 150ms ease-out;
 }
 
 .cb-guide-card:hover {
@@ -892,7 +948,7 @@
   background: var(--cb-container);
   padding: 4px 8px;
   color: var(--cb-muted);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 9px;
   letter-spacing: 0.04em;
 }
@@ -969,7 +1025,7 @@
 .cb-breakdown-list dd {
   margin: 0;
   color: var(--cb-text);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 10px;
   text-align: right;
 }
@@ -1021,7 +1077,7 @@
 .cb-how-steps > div > span {
   margin-bottom: 20px;
   color: var(--cb-primary);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 10px;
 }
 
@@ -1177,7 +1233,7 @@
   border-radius: 10px;
   background: #d6ff3d12;
   color: var(--cb-primary);
-  font-family: 'Material Symbols Outlined';
+  font-family: "Material Symbols Outlined";
   font-size: 19px;
 }
 
@@ -1311,13 +1367,13 @@
 .cb-dialog-price {
   margin: 5px 0 22px;
   color: var(--cb-primary);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 16px;
 }
 
 .cb-dialog-price span {
   color: var(--cb-muted);
-  font-family: 'Geist', system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
   font-size: 12px;
 }
 
@@ -1377,7 +1433,7 @@
   border-right: 1px solid var(--cb-outline);
   padding-inline: 12px;
   color: var(--cb-text);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 12px;
 }
 
@@ -1393,9 +1449,15 @@
   height: 4px;
 }
 
-.cb-india-flag i:nth-child(1) { background: #ff9933; }
-.cb-india-flag i:nth-child(2) { background: #fff; }
-.cb-india-flag i:nth-child(3) { background: #138808; }
+.cb-india-flag i:nth-child(1) {
+  background: #ff9933;
+}
+.cb-india-flag i:nth-child(2) {
+  background: #fff;
+}
+.cb-india-flag i:nth-child(3) {
+  background: #138808;
+}
 
 .cb-checkout-note,
 .cb-checkout-error {
@@ -1475,23 +1537,43 @@
   background: #ffffff08;
 }
 
-.cb-status-paid { color: var(--cb-success); background: #22c55e18; border-color: #22c55e55; }
-.cb-status-checking { color: var(--cb-primary); background: #d6ff3d12; border-color: #d6ff3d44; }
-.cb-status-pending { color: #fbbf24; background: #fbbf2415; border-color: #fbbf2444; }
+.cb-status-paid {
+  color: var(--cb-success);
+  background: #22c55e18;
+  border-color: #22c55e55;
+}
+.cb-status-checking {
+  color: var(--cb-primary);
+  background: #d6ff3d12;
+  border-color: #d6ff3d44;
+}
+.cb-status-pending {
+  color: #fbbf24;
+  background: #fbbf2415;
+  border-color: #fbbf2444;
+}
 .cb-status-failed,
-.cb-status-error { color: #ef7770; background: #ef444414; border-color: #ef444444; }
+.cb-status-error {
+  color: #ef7770;
+  background: #ef444414;
+  border-color: #ef444444;
+}
 
 .cb-status-kicker {
   display: block;
   color: var(--cb-muted);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.11em;
 }
 
-.cb-status-kicker-paid { color: var(--cb-success); }
-.cb-status-kicker-checking { color: var(--cb-primary); }
+.cb-status-kicker-paid {
+  color: var(--cb-success);
+}
+.cb-status-kicker-checking {
+  color: var(--cb-primary);
+}
 
 .cb-success-heading h1 {
   margin: 5px 0 0;
@@ -1529,7 +1611,7 @@
 
 .cb-panel-label {
   color: var(--cb-muted);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -1557,7 +1639,7 @@
 .cb-receipt-panel dd {
   margin: 0;
   color: var(--cb-text);
-  font-family: 'Geist Mono', monospace;
+  font-family: "Geist Mono", monospace;
   font-size: 12px;
   text-align: right;
 }
@@ -1581,11 +1663,19 @@
   background: currentColor;
 }
 
-.cb-payment-label-paid { color: var(--cb-success) !important; }
-.cb-payment-label-pending { color: #fbbf24 !important; }
-.cb-payment-label-checking { color: var(--cb-primary) !important; }
+.cb-payment-label-paid {
+  color: var(--cb-success) !important;
+}
+.cb-payment-label-pending {
+  color: #fbbf24 !important;
+}
+.cb-payment-label-checking {
+  color: var(--cb-primary) !important;
+}
 .cb-payment-label-failed,
-.cb-payment-label-error { color: #ef7770 !important; }
+.cb-payment-label-error {
+  color: #ef7770 !important;
+}
 
 .cb-download-info {
   display: flex;
@@ -1644,10 +1734,23 @@
 }
 
 @keyframes cb-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cb-launch-offer-zoom {
+  50% {
+    transform: scale(1.06);
+  }
 }
 
 @media (max-width: 960px) {
+  .cb-sticky-header,
+  .cb-header {
+    position: static;
+  }
+
   .cb-hero {
     grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
     gap: 34px;
@@ -1685,6 +1788,28 @@
   .cb-container {
     width: min(100% - 36px, 560px);
   }
+
+  .cb-launch-offer {
+    /* make it not sticky on mobile and tabs */
+    position: sticky;
+    z-index: 60;
+    top: 0;
+  }
+
+  /* .cb-launch-offer-inner {
+    gap: 8px;
+  }
+
+  .cb-launch-offer-inner p {
+    font-size: 11px;
+  }
+
+  .cb-launch-offer-cta {
+    min-height: 32px;
+    gap: 5px;
+    padding: 7px 10px;
+    font-size: 11px;
+  } */
 
   .cb-header-inner {
     min-height: 67px;
@@ -2099,7 +2224,7 @@
 
   .cb-mobile-buy-bar strong {
     color: var(--cb-primary);
-    font-family: 'Geist Mono', monospace;
+    font-family: "Geist Mono", monospace;
     font-size: 15px;
   }
 

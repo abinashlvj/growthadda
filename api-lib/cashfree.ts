@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import {
   SUPPORTED_COURSE_PRICES,
 } from "../src/config/pricing.js";
-import { CAREER_BLUEPRINT_PRICE } from "../src/config/careerBlueprint.js";
+import { CAREER_BLUEPRINT_OFFER_PRICE } from "../src/config/careerBlueprint.js";
 
 export type CashfreeMode = "sandbox" | "production";
 
@@ -226,7 +226,7 @@ export async function createCareerBlueprintCashfreeOrder(
       headers: { "x-idempotency-key": input.idempotencyKey },
       body: JSON.stringify({
         order_id: orderId,
-        order_amount: CAREER_BLUEPRINT_PRICE,
+        order_amount: CAREER_BLUEPRINT_OFFER_PRICE,
         order_currency: "INR",
         customer_details: {
           customer_id: `cb_${randomUUID()}`,
@@ -244,7 +244,7 @@ export async function createCareerBlueprintCashfreeOrder(
 
   if (
     order.order_id !== orderId ||
-    order.order_amount !== CAREER_BLUEPRINT_PRICE ||
+    order.order_amount !== CAREER_BLUEPRINT_OFFER_PRICE ||
     order.order_currency !== "INR"
   ) {
     throw new Error(
@@ -287,11 +287,11 @@ export async function fetchCareerBlueprintCashfreeOrder(
 
   if (
     order.order_id !== orderId ||
-    order.order_amount !== CAREER_BLUEPRINT_PRICE ||
+    order.order_amount !== CAREER_BLUEPRINT_OFFER_PRICE ||
     order.order_currency !== "INR"
   ) {
     throw new Error(
-      "Cashfree order details did not match the Career Blueprint price.",
+      "Cashfree order details did not match the Career Blueprint offer price.",
     );
   }
 
